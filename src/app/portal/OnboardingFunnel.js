@@ -1178,7 +1178,7 @@ export default function OnboardingFunnel({ clientName, about, portfolio, testimo
                   الطرف الأول: <strong>كريم عبد الصادق</strong> — ويشار إليه بـ: Kareem Pro - CEO
                 </p>
                 <p>
-                  والطرف الثاني: <strong>{clientName}</strong> — ويشار إليه باسم: {serviceMeta.partyRole}
+                  والطرف الثاني: <strong>{serviceMeta.partyRole}</strong>
                 </p>
 
                 <p>
@@ -1275,7 +1275,7 @@ export default function OnboardingFunnel({ clientName, about, portfolio, testimo
                 <ol className="contract-points">
                   {isBlogDevelopment ? (
                     <>
-                      <li>{isHealthFirstOffer ? "يشمل التنفيذ إنشاء وتجهيز مدونة Health First – صحتك أولًا وفق البنود المذكورة في الباقة أعلاه فقط." : "يشمل التنفيذ البنود المذكورة في الباقة المختارة أعلاه فقط، مع الحفاظ على محتوى المدونة وروابطها أثناء المعالجة."}</li>
+                      {!isHealthFirstOffer && <li>يشمل التنفيذ البنود المذكورة في الباقة المختارة أعلاه فقط، مع الحفاظ على محتوى المدونة وروابطها أثناء المعالجة.</li>}
                       {selectedPackage.features.split("\n").map((line, i) => <li key={i}>{line.replace(/\*\*/g, "")}</li>)}
                       <li>{isHealthFirstOffer ? `مدة تنفيذ الباقة ${HEALTH_FIRST_DURATION} من استلام البيانات والصلاحيات اللازمة وسداد الدفعة الأولى.` : isBlogReviewOffer ? `مدة تنفيذ الباقة ${blogReviewDuration(selectedPackage.name)} من استلام البيانات والصلاحيات اللازمة وسداد الدفعة الأولى.` : "تبدأ المدة بعد استلام البيانات والصلاحيات اللازمة وسداد الدفعة الأولى."}</li>
                       {isHealthFirstOffer
