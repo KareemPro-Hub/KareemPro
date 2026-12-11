@@ -1,7 +1,7 @@
 export const HEALTH_FIRST_TITLE = "إنشاء مدونة Health First – صحتك أولًا";
 export const HEALTH_FIRST_DURATION = "5 أيام";
 
-const packageName = "الباقة المتكاملة|مدونة Health First – صحتك أولًا";
+const packageName = "الباقة الأساسية|مدونة Health First – صحتك أولًا";
 
 const healthFirstFeatures = [
   "إنشاء مدونة طبية وصحية احترافية متكاملة باسم Health First – صحتك أولًا.",
@@ -40,6 +40,11 @@ export const HEALTH_FIRST_TEMPLATE = {
 
 export function isHealthFirst(text) {
   return /Health First|صحتك أولًا|صحتك أولا/i.test(text || "");
+}
+
+export function healthFirstPendingPackage(pkg) {
+  if (!isHealthFirst(pkg?.name)) return pkg;
+  return { ...pkg, name: packageName };
 }
 
 export function healthFirstStages(pkg) {

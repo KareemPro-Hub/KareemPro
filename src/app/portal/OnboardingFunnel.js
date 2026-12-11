@@ -3,7 +3,7 @@
 import { isTechfixer, techfixerHasContent, techfixerCardFeatures, techfixerPendingPackage } from "@/lib/techfixer-offer";
 import { isZawyati, zawyatiCardFeatures, ZAWYATI_CARD_REVIEW_TERM, ZAWYATI_REVIEW_TERM } from "@/lib/zawyati-offer";
 import { isBlogReview, blogReviewCardFeatures, blogReviewDuration, BLOG_REVIEW_CARD_TERM, BLOG_REVIEW_CONTRACT_TERM } from "@/lib/blog-review-offer";
-import { isHealthFirst, HEALTH_FIRST_DURATION, HEALTH_FIRST_CARD_TERM, HEALTH_FIRST_CONTRACT_TERM } from "@/lib/health-first-offer";
+import { isHealthFirst, healthFirstPendingPackage, HEALTH_FIRST_DURATION, HEALTH_FIRST_CARD_TERM, HEALTH_FIRST_CONTRACT_TERM } from "@/lib/health-first-offer";
 
 import PlatformIcon from "@/app/components/PlatformIcon";
 import { currentBloggerArticleCount, currentBloggerCountFromName, publicPackageCardFeatures } from "@/lib/public-offers";
@@ -580,7 +580,7 @@ export default function OnboardingFunnel({ clientName, about, portfolio, testimo
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
 
-  const packages = (proposal.proposal_packages || []).map(pkg => proposal.status === "pending" ? techfixerPendingPackage(pkg) : pkg).sort((a, b) => a.sort_order - b.sort_order);
+  const packages = (proposal.proposal_packages || []).map(pkg => proposal.status === "pending" ? healthFirstPendingPackage(techfixerPendingPackage(pkg)) : pkg).sort((a, b) => a.sort_order - b.sort_order);
   const selectedPackage = packages.find((p) => p.id === selectedPackageId);
   const serviceType = detectServiceType(`${proposal.project_title || ""} ${selectedPackage?.name || ""}`);
   const isBlogger = serviceType === "blogger";
@@ -1024,7 +1024,7 @@ export default function OnboardingFunnel({ clientName, about, portfolio, testimo
                         className="btn btn-primary btn-sm package-cta"
                         onClick={() => setSelectedPackageId(pkg.id)}
                       >
-                        اختيار هذه الباقة
+                        {isHealthFirstOffer ? "اضغط لقراءة بنود العقد" : "اختيار هذه الباقة"}
                       </button>
                     </div>
                     );
