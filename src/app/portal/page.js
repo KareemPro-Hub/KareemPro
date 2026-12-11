@@ -13,6 +13,7 @@ import ClientProjectsList from "./ClientProjectsList";
 import ClientFiles from "./ClientFiles";
 import ClientNotes from "./ClientNotes";
 import { getClientTimeline, adminKeyToClientKey } from "@/lib/timeline";
+import { isHealthFirst, HEALTH_FIRST_TITLE } from "@/lib/health-first-offer";
 import { PAY_STATUS_STYLE, PAY_STATUS_LABEL } from "@/lib/paymentStatus";
 import "./portal-dashboard.css";
 
@@ -76,6 +77,7 @@ export default async function PortalPage() {
   const noteProjectOptions = (projects || []).map((p) => ({ id: p.id, label: p.title }));
 
   const clientName = client?.full_name || user.email;
+  let activeProposalTitle = null;
 
   let onboardingContent = null;
   if (!projects || projects.length === 0) {
@@ -92,6 +94,8 @@ export default async function PortalPage() {
           .limit(1)
           .maybeSingle(),
       ]));
+
+    activeProposalTitle = proposal?.project_title || null;
 
     if (!proposal) {
       onboardingContent = (
@@ -126,7 +130,7 @@ export default async function PortalPage() {
           <div className="accepted-meta">
             <div className="meta-item">
               <span className="meta-label">المشروع</span>
-              <span className="meta-value">{proposal.project_title}</span>
+              <span className="meta-value">{isHealthFirst(proposal.project_title) ? HEALTH_FIRST_TITLE : proposal.project_title}</span>
             </div>
             {chosenName && (
               <div className="meta-item">
@@ -199,6 +203,9 @@ export default async function PortalPage() {
     };
   });
 
+  const rawProjectTitle = projects?.[0]?.title || activeProposalTitle || "";
+  const displayName = (isHealthFirst(rawProjectTitle || projects?.[0]?.package_name) ? HEALTH_FIRST_TITLE : rawProjectTitle) || clientName;
+
   return (
     <div className="client-dashboard">
       <aside className="client-sidebar">
@@ -212,8 +219,8 @@ export default async function PortalPage() {
             they ever see a login screen is on a brand-new device, where the
             one-time email link signs them back in. */}
         <div className="client-account">
-          <span className="client-account-avatar">{(clientName || "ع").trim().charAt(0)}</span>
-          <div><b>{clientName}</b><small>صاحب مشروع</small></div>
+          <span className="client-account-avatar">{(displayName || "م").trim().charAt(0)}</span>
+          <div><b>{displayName}</b><small>صاحب مشروع</small></div>
         </div>
       </aside>
 
@@ -225,7 +232,7 @@ export default async function PortalPage() {
           </div>
           <div className="client-head-right">
             <NotificationBell notifications={notifications || []} />
-            <span className="client-head-avatar">{(clientName || "ع").trim().charAt(0)}</span>
+            <span className="client-head-avatar">{(displayName || "م").trim().charAt(0)}</span>
           </div>
         </header>
 

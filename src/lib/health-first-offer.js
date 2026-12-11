@@ -1,4 +1,4 @@
-export const HEALTH_FIRST_TITLE = "إنشاء مدونة Health First – صحتك أولًا";
+export const HEALTH_FIRST_TITLE = "مدونة صحتك أولًا";
 export const HEALTH_FIRST_DURATION = "5 أيام";
 
 const packageName = "الباقة الأساسية|مدونة Health First – صحتك أولًا";

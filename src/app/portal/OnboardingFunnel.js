@@ -3,7 +3,7 @@
 import { isTechfixer, techfixerHasContent, techfixerCardFeatures, techfixerPendingPackage } from "@/lib/techfixer-offer";
 import { isZawyati, zawyatiCardFeatures, ZAWYATI_CARD_REVIEW_TERM, ZAWYATI_REVIEW_TERM } from "@/lib/zawyati-offer";
 import { isBlogReview, blogReviewCardFeatures, blogReviewDuration, BLOG_REVIEW_CARD_TERM, BLOG_REVIEW_CONTRACT_TERM } from "@/lib/blog-review-offer";
-import { isHealthFirst, healthFirstPendingPackage, HEALTH_FIRST_DURATION, HEALTH_FIRST_CARD_TERM, HEALTH_FIRST_CONTRACT_TERM } from "@/lib/health-first-offer";
+import { isHealthFirst, healthFirstPendingPackage, HEALTH_FIRST_TITLE, HEALTH_FIRST_DURATION, HEALTH_FIRST_CARD_TERM, HEALTH_FIRST_CONTRACT_TERM } from "@/lib/health-first-offer";
 
 import PlatformIcon from "@/app/components/PlatformIcon";
 import { currentBloggerArticleCount, currentBloggerCountFromName, publicPackageCardFeatures } from "@/lib/public-offers";
@@ -1187,7 +1187,7 @@ export default function OnboardingFunnel({ clientName, about, portfolio, testimo
                 </p>
 
                 <p>
-                  اسم المشروع: <strong>{proposal.project_title}</strong>
+                  اسم المشروع: <strong>{isHealthFirstOffer ? HEALTH_FIRST_TITLE : proposal.project_title}</strong>
                 </p>
                 <p>
                   قيمة الباقة:{" "}
