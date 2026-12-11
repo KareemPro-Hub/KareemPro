@@ -3,6 +3,7 @@
 import { TECHFIXER_TEMPLATE, isTechfixer } from "@/lib/techfixer-offer";
 import { ZAWYATI_TEMPLATE, isZawyati } from "@/lib/zawyati-offer";
 import { BLOG_REVIEW_TEMPLATE, isBlogReview } from "@/lib/blog-review-offer";
+import { HEALTH_FIRST_TEMPLATE, isHealthFirst } from "@/lib/health-first-offer";
 import { publicProposalPackages } from "@/lib/public-offers";
 import { modarresiDisplayData } from "@/lib/modarresi-branding";
 import { revalidatePath } from "next/cache";
@@ -113,6 +114,7 @@ const DEFAULT_PACKAGES = publicProposalPackages('platforms');
 // catalog as checkout; existing saved proposals and client-specific templates
 // are preserved.
 const SERVICE_TEMPLATES = {
+  "health-first": HEALTH_FIRST_TEMPLATE,
   "blog-review": BLOG_REVIEW_TEMPLATE,
   techfixer: TECHFIXER_TEMPLATE,
   zawyati: ZAWYATI_TEMPLATE,
@@ -1006,7 +1008,8 @@ export async function updateTimelineStep(projectId, stepKey) {
   const nextIdx = steps.indexOf(stepKey);
   const isBlogDelivery = (isTechfixer(project.package_name) && stepKey === "techfixer_delivery")
     || (isZawyati(project.package_name) && stepKey === "zawyati_delivery")
-    || (isBlogReview(project.package_name) && stepKey === "blog_review_delivery");
+    || (isBlogReview(project.package_name) && stepKey === "blog_review_delivery")
+    || (isHealthFirst(project.package_name) && stepKey === "health_first_delivery");
   if (isBlogDelivery && nextIdx > prevIdx) {
     // The final instalment becomes payable only after the agreed work is ready.
     // Never reopen a paid instalment or modify another service's payment flow.

@@ -8,6 +8,7 @@ import { openWhatsApp, welcomeMessage, DIAL_CODES } from "@/lib/whatsapp";
 // Each service creates its matching proposal (or the shared platform offer).
 // Keep stable values: saved clients and service-specific flows use them.
 const SERVICE_TYPES = [
+  { value: "health-first", label: "مدونة صحتك أولًا" },
   { value: "blog-review", label: "تقديم مدونة للمراجعة" },
   { value: "zawyati", label: "مدونة زاويتي" },
   { value: "techfixer", label: "مدونة تيك فيكسر — TechFixer" },
@@ -16,7 +17,6 @@ const SERVICE_TYPES = [
   { value: "platform-apps", label: "إنشاء منصة رقمية مع التطبيقات" },
   { value: "edu", label: "إنشاء منصة تعليمية" },
   { value: "store", label: "إنشاء متجر إلكتروني" },
-  { value: "pharmacy", label: "منصة Urs SaaS لإدارة الصيدليات" },
   { value: "link", label: "منصة مُدرسي" },
   { value: "articles", label: "باقات كتابة ونشر المقالات" },
 ];
