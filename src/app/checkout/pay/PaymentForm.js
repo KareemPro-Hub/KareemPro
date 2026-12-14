@@ -2,7 +2,7 @@
 import Script from 'next/script';
 import { useEffect, useRef, useState } from 'react';
 
-export default function PaymentForm({ publicKey, clientSecret, sessionId, amountEgpMinor, back, result }) {
+export default function PaymentForm({ publicKey, clientSecret, sessionId, amountEgpMinor, filterCard, back, result }) {
   const container = useRef(null);
   const checkout = useRef(null);
   const paymentComplete = useRef(false);
@@ -36,20 +36,35 @@ export default function PaymentForm({ publicKey, clientSecret, sessionId, amount
     }
     async function start() {
       try {
-        const instance = await window.XPay(publicKey).initCheckout({ clientSecret, locale: 'ar', appearance: { colorMode: 'light', borderStyle: 'rounded', colors: { primary: '#a83e13', background: '#ffffff', foreground: '#17213e' } } });
-        if (cancelled) { instance.getElements().destroy(); return; }
-        if (!matches(instance)) throw Error('Invalid payment snapshot');
-        checkout.current = instance;
-        update(instance);
-        if (instance.status.type !== 'open') return;
-        elements = instance.getElements();
+        const xpay = window.XPay(publicKey);
+        const appearance = { colorMode: 'light', borderStyle: 'rounded', colors: { primary: '#a83e13', background: '#ffffff', foreground: '#17213e' } };
+        if (filterCard) {
+          // Some existing Xpay sessions still advertise the merchant defaults.
+          // Filter the field while confirming against the same authorized session.
+          elements = xpay.elements({ mode: 'payment', amount: amountEgpMinor, currency: 'EGP', paymentMethodTypes: ['card'], locale: 'ar', appearance });
+          checkout.current = { confirm: details => xpay.confirmPayment({ ...details, elements, clientSecret, paymentMethod: 'card' }) };
+          confirmable.current = true;
+        } else {
+          const instance = await xpay.initCheckout({ clientSecret, locale: 'ar', appearance });
+          elements = instance.getElements();
+          if (cancelled) { elements.destroy(); return; }
+          if (!matches(instance)) throw Error('Invalid payment snapshot');
+          checkout.current = instance;
+          update(instance);
+          if (instance.status.type !== 'open') return;
+          instance.on('change', update);
+          instance.on('error', () => { if (!cancelled) { setReady(false); setError('تعذر تجهيز السداد. ارجع لملخص الطلب وأعد المحاولة.'); } });
+        }
         element = elements.create('payment', { layout: 'tabs' });
         element.on('ready', () => { if (!cancelled) { clearTimeout(loadTimer); setLoaded(true); setError(''); } });
-        element.on('change', event => { paymentComplete.current = event.complete; update(event.session); });
+        element.on('change', event => {
+          if (cancelled) return;
+          paymentComplete.current = event.complete;
+          if (filterCard) setReady(event.complete && confirmable.current);
+          else update(event.session);
+        });
         element.on('loaderror', () => { if (!cancelled) { setReady(false); setError('تعذر تحميل وسائل الدفع. أعد تحميل الصفحة للمحاولة مجددًا.'); } });
         elements.on('loaderror', () => { if (!cancelled) { clearTimeout(loadTimer); setReady(false); setError('تعذر تحميل وسائل الدفع. أعد تحميل الصفحة للمحاولة مجددًا.'); } });
-        instance.on('change', update);
-        instance.on('error', () => { if (!cancelled) { setReady(false); setError('تعذر تجهيز السداد. ارجع لملخص الطلب وأعد المحاولة.'); } });
         element.mount(container.current);
         loadTimer = setTimeout(() => { if (!cancelled) { setReady(false); setError('تأخر تحميل وسائل الدفع. أعد تحميل الصفحة أو جرّب متصفحًا آخر.'); } }, 30000);
       } catch {
@@ -58,7 +73,7 @@ export default function PaymentForm({ publicKey, clientSecret, sessionId, amount
     }
     start();
     return () => { cancelled = true; clearTimeout(loadTimer); checkout.current = null; paymentComplete.current = false; confirmable.current = false; elements?.destroy(); };
-  }, [scriptReady, publicKey, clientSecret, sessionId, amountEgpMinor, back, result]);
+  }, [scriptReady, publicKey, clientSecret, sessionId, amountEgpMinor, filterCard, back, result]);
 
   async function pay(event) {
     event.preventDefault();

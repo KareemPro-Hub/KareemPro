@@ -40,7 +40,12 @@ function load(file, mocks = {}) {
   for (const id of [null, 'intruder']) { reset(); user = id ? { id } : null; assert.equal(await page.loadPaymentPage(base.session_id), null); assert.equal(providerCalls.length, 0); }
   reset(); const loaded = await page.loadPaymentPage(base.session_id); assert.equal(loaded.display.amountSar, 200); assert.equal(loaded.clientSecret, session.clientSecret); assert.equal(loaded.display.heading, 'مدونة تيك فيكسر — TechFixer «الباقة الاحترافية»'); assert(!JSON.stringify(loaded).includes('owner'));
   reset(); session.paymentMethodTypes = [{ type: 'card' }, { type: 'fawry' }, { type: 'valu' }];
-  assert.equal((await page.loadPaymentPage(base.session_id)).clientSecret, session.clientSecret);
+  const legacy = await page.loadPaymentPage(base.session_id);
+  assert.equal(legacy.clientSecret, session.clientSecret);
+  assert.equal(legacy.filterCard, true);
+  assert.equal(providerCalls.length, 1);
+  reset(); Object.assign(session, { uiMode: 'hosted', url: 'https://checkout.xpay.app/c/cs_test_local', paymentMethodTypes: [{ type: 'card' }, { type: 'valu' }] });
+  assert.equal((await page.loadPaymentPage(base.session_id)).redirect, session.url);
   assert.deepEqual(providerCalls[1], { url: '/checkout/sessions/' + base.session_id, options: { method: 'PATCH', body: { paymentMethodTypes: ['card'] } } });
   reset(); Object.assign(session, { status: 'complete', paymentMethodTypes: [{ type: 'fawry' }] });
   assert.match((await page.loadPaymentPage(base.session_id)).redirect, /checkout\/result/);

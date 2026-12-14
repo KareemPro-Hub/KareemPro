@@ -2,7 +2,7 @@ import 'server-only';
 import { createAdminClient, createClient } from '@/lib/supabase/server';
 import { paymentPublicKey, selectedPayment, xpay, confirmSession } from './xpay-server';
 import { checkoutPath, checkoutPriceMatches } from './checkout';
-import { restrictOpenCheckoutToCard, sessionExpired, safeCheckoutUrl } from './xpay.mjs';
+import { isCardOnly, restrictOpenCheckoutToCard, sessionMatches, sessionExpired, safeCheckoutUrl } from './xpay.mjs';
 import { paymentDisplay } from './payment-display';
 
 // A session identifier is a provider checkout link, not an authorization bypass.
@@ -23,7 +23,8 @@ export async function loadPaymentPage(id) {
   const back = checkoutPath(order);
   if (order.status !== 'pending') return { redirect: back };
   const current = await xpay('/checkout/sessions/' + id);
-  const session = await restrictOpenCheckoutToCard(current, order, xpay);
+  if (!sessionMatches(current, order)) throw Error('Payment snapshot mismatch');
+  const session = current.uiMode === 'custom' ? current : await restrictOpenCheckoutToCard(current, order, xpay);
   await confirmSession(session, 'reconcile:' + id);
   if (session.paymentStatus === 'paid' || session.status === 'complete') return { redirect: result };
   if (sessionExpired(session)) return { redirect: back };
@@ -32,5 +33,5 @@ export async function loadPaymentPage(id) {
   if (!publicKey || typeof session.clientSecret !== 'string' || !session.clientSecret) throw Error('Payment form unavailable');
   const selected = await selectedPayment(order.stage_id ? { stage: order.stage_id } : { service: order.service_id, tier: String(order.tier) });
   if (!selected || !checkoutPriceMatches(selected.pkg, order)) return { redirect: back };
-  return { publicKey, clientSecret: session.clientSecret, sessionId: id, back, result, display: paymentDisplay(selected, order) };
+  return { publicKey, clientSecret: session.clientSecret, sessionId: id, filterCard: !isCardOnly(session.paymentMethodTypes), back, result, display: paymentDisplay(selected, order) };
 }

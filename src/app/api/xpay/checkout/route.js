@@ -31,7 +31,7 @@ export async function POST(request){
   // Check its actual state before reusing the URL; never open an expired one.
   if(order.session_id){
    const current=await xpay('/checkout/sessions/'+order.session_id);
-   const fresh=await restrictOpenCheckoutToCard(current,order,xpay);
+   const fresh=current.uiMode==='custom'?current:await restrictOpenCheckoutToCard(current,order,xpay);
    await confirmSession(fresh,'reconcile:'+order.session_id);
    if(fresh.paymentStatus==='paid'||fresh.status==='complete')return Response.redirect(origin+'/checkout/result?session_id='+encodeURIComponent(order.session_id),303);
    if(sessionExpired(fresh))return Response.redirect(origin+checkoutPath(q),303);

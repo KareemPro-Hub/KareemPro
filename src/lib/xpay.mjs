@@ -41,7 +41,7 @@ export function sessionExpired(session) {
 
 export const CARD_PAYMENT_METHODS = ['card'];
 
-function isCardOnly(methods) {
+export function isCardOnly(methods) {
  return methods?.length === 1 && (methods[0]?.type ?? methods[0]) === 'card';
 }
 
