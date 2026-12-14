@@ -50,10 +50,12 @@ export async function restrictOpenCheckoutToCard(session, order, xpay) {
  if (session.status !== 'open' || sessionExpired(session) || session.paymentStatus === 'paid' ||
    isCardOnly(session.paymentMethodTypes)) return session;
 
- const updated = await xpay('/checkout/sessions/' + session.id, {
+ const path = '/checkout/sessions/' + session.id;
+ await xpay(path, {
   method: 'PATCH',
   body: { paymentMethodTypes: CARD_PAYMENT_METHODS },
  });
+ const updated = await xpay(path);
  if (!sessionMatches(updated, order)) throw Error('Payment snapshot mismatch');
  if (updated.paymentMethodTypes && !isCardOnly(updated.paymentMethodTypes)) {
   throw Error('Unexpected checkout payment methods');
