@@ -3,23 +3,8 @@
 import WhatsAppIcon from "@/app/components/WhatsAppIcon";
 import { useState, useTransition } from "react";
 import { inviteClient } from "@/app/admin/actions";
+import { SERVICE_OPTIONS } from "@/lib/service-templates";
 import { openWhatsApp, welcomeMessage, DIAL_CODES } from "@/lib/whatsapp";
-
-// Each service creates its matching proposal (or the shared platform offer).
-// Keep stable values: saved clients and service-specific flows use them.
-const SERVICE_TYPES = [
-  { value: "health-first", label: "مدونة صحتك أولًا" },
-  { value: "blog-review", label: "تقديم مدونة للمراجعة" },
-  { value: "zawyati", label: "مدونة زاويتي" },
-  { value: "techfixer", label: "مدونة تيك فيكسر — TechFixer" },
-  { value: "blogger", label: "إنشاء مدونة بلوجر ربحية" },
-  { value: "platform", label: "إنشاء منصة رقمية" },
-  { value: "platform-apps", label: "إنشاء منصة رقمية مع التطبيقات" },
-  { value: "edu", label: "إنشاء منصة تعليمية" },
-  { value: "store", label: "إنشاء متجر إلكتروني" },
-  { value: "link", label: "منصة مُدرسي" },
-  { value: "articles", label: "باقات كتابة ونشر المقالات" },
-];
 
 
 // WhatsApp-only onboarding: no email is asked for and none is ever sent to
@@ -32,6 +17,8 @@ export default function NewClientForm() {
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null);
   const [waSent, setWaSent] = useState(false);
+  const [clientName, setClientName] = useState("");
+  const [serviceType, setServiceType] = useState("");
 
   function handleSubmit(formData) {
     setError(null);
@@ -74,30 +61,57 @@ export default function NewClientForm() {
               فاضل خطوة واحدة: ابعت له رسالة الترحيب على الواتساب — الرسالة جاهزة
               مكتوبة وفيها رابط الدخول المباشر، انت بس تضغط إرسال.
             </p>
-            <a
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                openWhatsApp(result.phone, waText);
-                setWaSent(true);
-              }}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "10px",
-                padding: "14px 34px",
-                borderRadius: "12px",
-                background: "#25d366",
-                color: "#ffffff",
-                fontSize: "16px",
-                fontWeight: 700,
-                textDecoration: "none",
-                boxShadow: "0 8px 20px rgba(37,211,102,.35)",
-              }}
-            >
-              <WhatsAppIcon width="20" height="20" />
-              إرسال الترحيب على الواتساب
-            </a>
+            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "10px" }}>
+              {result.clientId && (
+                <a
+                  href={`/admin/preview/proposal?clientId=${encodeURIComponent(result.clientId)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "8px",
+                    padding: "14px 22px",
+                    borderRadius: "12px",
+                    background: "#ffffff",
+                    color: "#17213e",
+                    border: "1px solid #d9cec0",
+                    fontSize: "15px",
+                    fontWeight: 700,
+                    textDecoration: "none",
+                  }}
+                >
+                  <svg className="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <use href="/icons/ui.svg#eye"></use>
+                  </svg>
+                  معاينة الباقة والعقد قبل الإرسال
+                </a>
+              )}
+              <a
+                href="#"
+                onClick={(e) => {
+                  e.preventDefault();
+                  openWhatsApp(result.phone, waText);
+                  setWaSent(true);
+                }}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "10px",
+                  padding: "14px 34px",
+                  borderRadius: "12px",
+                  background: "#25d366",
+                  color: "#ffffff",
+                  fontSize: "16px",
+                  fontWeight: 700,
+                  textDecoration: "none",
+                  boxShadow: "0 8px 20px rgba(37,211,102,.35)",
+                }}
+              >
+                <WhatsAppIcon width="20" height="20" />
+                إرسال الترحيب على الواتساب
+              </a>
+            </div>
           </>
         )}
         <div style={{ marginTop: "1.6rem" }}>
@@ -113,7 +127,13 @@ export default function NewClientForm() {
     <form action={handleSubmit}>
       <div className="field">
         <label>اسم صاحب المشروع</label>
-        <input type="text" name="full_name" required />
+        <input
+          type="text"
+          name="full_name"
+          required
+          value={clientName}
+          onChange={(e) => setClientName(e.target.value)}
+        />
       </div>
       <div className="field">
         <label>رقم الواتساب</label>
@@ -157,7 +177,8 @@ export default function NewClientForm() {
         <select
           name="service_type"
           required
-          defaultValue=""
+          value={serviceType}
+          onChange={(e) => setServiceType(e.target.value)}
           style={{
             width: "100%",
             padding: "10px 8px",
@@ -171,7 +192,7 @@ export default function NewClientForm() {
           <option value="" disabled>
             اختر نوع الخدمة
           </option>
-          {SERVICE_TYPES.map((s) => (
+          {SERVICE_OPTIONS.map((s) => (
             <option key={s.value} value={s.value}>
               {s.label}
             </option>
@@ -180,6 +201,37 @@ export default function NewClientForm() {
         <small className="muted" style={{ display: "block", marginTop: "4px" }}>
           اختر الخدمة لتجهيز باقاتها تلقائيًا. تُقسّم الدفعات بعد اختيار الباقة وتوقيع العقد.
         </small>
+        {serviceType && (
+          <a
+            href={`/admin/preview/proposal?service=${encodeURIComponent(serviceType)}${
+              clientName.trim() ? `&name=${encodeURIComponent(clientName.trim())}` : ""
+            }`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "8px",
+              marginTop: "10px",
+              padding: "10px 16px",
+              borderRadius: "10px",
+              background: "rgba(232,114,13,0.1)",
+              border: "1px solid rgba(193,89,10,0.32)",
+              color: "#a84405",
+              fontSize: "13px",
+              fontWeight: 700,
+              textDecoration: "none",
+              width: "100%",
+              boxSizing: "border-box",
+            }}
+          >
+            <svg className="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <use href="/icons/ui.svg#eye"></use>
+            </svg>
+            معاينة الباقة والعقد قبل الإنشاء
+          </a>
+        )}
       </div>
       {error && (
         <div className="notice notice-error" style={{ marginBottom: "0.8rem" }}>

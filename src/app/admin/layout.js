@@ -8,7 +8,7 @@ import AdminShell from "./AdminShell";
 // it onto every route including login, so it's skipped by pathname.
 export default function AdminLayout({ children }) {
   const pathname = usePathname();
-  if (pathname === "/admin/login") {
+  if (pathname === "/admin/login" || pathname.startsWith("/admin/preview")) {
     return children;
   }
   return <AdminShell>{children}</AdminShell>;

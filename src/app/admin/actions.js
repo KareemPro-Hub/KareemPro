@@ -1,10 +1,14 @@
 "use server";
 
-import { TECHFIXER_TEMPLATE, isTechfixer } from "@/lib/techfixer-offer";
-import { ZAWYATI_TEMPLATE, isZawyati } from "@/lib/zawyati-offer";
-import { BLOG_REVIEW_TEMPLATE, isBlogReview } from "@/lib/blog-review-offer";
-import { HEALTH_FIRST_TEMPLATE, isHealthFirst } from "@/lib/health-first-offer";
-import { publicProposalPackages } from "@/lib/public-offers";
+import { isTechfixer } from "@/lib/techfixer-offer";
+import { isZawyati } from "@/lib/zawyati-offer";
+import { isBlogReview } from "@/lib/blog-review-offer";
+import { isHealthFirst } from "@/lib/health-first-offer";
+import {
+  DEFAULT_PROPOSAL_TITLE,
+  DEFAULT_PACKAGES,
+  SERVICE_TEMPLATES,
+} from "@/lib/service-templates";
 import { modarresiDisplayData } from "@/lib/modarresi-branding";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -101,197 +105,9 @@ export async function clearAllAdminNotifications() {
   revalidatePath("/admin");
 }
 
-// ══════════════════ Default proposal template ══════════════════
-// Automatically attached to every new client on invite, so they see the
-// full technical & financial offer the moment they log in — no manual step.
-// Edit these constants any time to change the standard packages everyone gets.
-const DEFAULT_PROPOSAL_TITLE = "مشروعك مع Kareem Pro";
-const DEFAULT_PACKAGES = publicProposalPackages('platforms');
-
-// ══════════════════ Service-line templates ══════════════════
-// The "new client" form lets the admin pick which of Kareem Pro's service
-// lines this client is for. New public proposals use the same three-tier
-// catalog as checkout; existing saved proposals and client-specific templates
-// are preserved.
-const SERVICE_TEMPLATES = {
-  "health-first": HEALTH_FIRST_TEMPLATE,
-  "blog-review": BLOG_REVIEW_TEMPLATE,
-  techfixer: TECHFIXER_TEMPLATE,
-  zawyati: ZAWYATI_TEMPLATE,
-  edu: { projectTitle: "إنشاء منصة تعليمية", packages: publicProposalPackages('edu') },
-  store: { projectTitle: "إنشاء متجر إلكتروني", packages: publicProposalPackages('store') },
-
-  blogger: {
-    projectTitle: "إنشاء وإطلاق مدونة بلوجر ربحية",
-    packages: publicProposalPackages('blog'),
-  },
-  // Article packages — a general-purpose, repeatable content service for any
-  // client whose blog already exists (typically sold as a follow-on after a
-  // blogger build). Every package name carries the word "مقال": packageTier()
-  // in lib/timeline.js and detectServiceType() in the funnel both read the
-  // package name to recognise this service, exactly like blogger does.
-  articles: {
-    projectTitle: "كتابة ونشر مقالات المدونة",
-    packages: [
-      {
-        name: "باقة 30 مقال|كتابة ونشر مقالات احترافية لمدونتك",
-        price: 650,
-        original_price: 900,
-        is_featured: false,
-        features: [
-          "**كتابة ونشر 30 مقال احترافي على مدونتك**",
-          "بنفس مستوى وأسلوب المقالات التأسيسية التي سبق تسليمها",
-          "صياغة مختصرة وقوية تناسب القارئ العربي ومحركات البحث",
-          "تنويع بنية المقالات وزواياها ومواضيعها لمنع تكرار المحتوى",
-          "نشر مقال واحد في اليوم فقط — إيقاع آمن يحمي تقييم المدونة",
-          "خطة مواضيع وكلمات مفتاحية جاهزة قبل بدء النشر",
-          "مدة التنفيذ: 30 يوم من تاريخ نشر أول مقال",
-          "متابعة مجانية معك في خطوات التقديم لأدسنس",
-          "طريقة السداد: دفعتان — 350 ريال مقدم، 300 ريال عند نشر المقال الخامس عشر.",
-        ].join("\n"),
-      },
-      {
-        name: "باقة 60 مقال|كتابة ونشر مقالات احترافية لمدونتك",
-        price: 1100,
-        original_price: 1600,
-        is_featured: true,
-        features: [
-          "**كتابة ونشر 60 مقال احترافي على مدونتك**",
-          "بنفس مستوى وأسلوب المقالات التأسيسية التي سبق تسليمها",
-          "صياغة مختصرة وقوية تناسب القارئ العربي ومحركات البحث",
-          "تنويع بنية المقالات وزواياها ومواضيعها لمنع تكرار المحتوى",
-          "نشر مقال واحد في اليوم فقط — إيقاع آمن يحمي تقييم المدونة",
-          "خطة مواضيع وكلمات مفتاحية جاهزة قبل بدء النشر",
-          "مدة التنفيذ: 60 يوم من تاريخ نشر أول مقال",
-          "متابعة مجانية معك في خطوات التقديم لأدسنس",
-          "طريقة السداد: ثلاث دفعات — 400 ريال مقدم، 350 ريال عند المقال العشرين، 350 ريال عند المقال الأربعين.",
-        ].join("\n"),
-      },
-      {
-        name: "باقة 100 مقال|كتابة ونشر مقالات احترافية لمدونتك",
-        price: 1750,
-        original_price: 2500,
-        is_featured: false,
-        features: [
-          "**كتابة ونشر 100 مقال احترافي على مدونتك**",
-          "بنفس مستوى وأسلوب المقالات التأسيسية التي سبق تسليمها",
-          "صياغة مختصرة وقوية تناسب القارئ العربي ومحركات البحث",
-          "تنويع بنية المقالات وزواياها ومواضيعها لمنع تكرار المحتوى",
-          "نشر مقال واحد في اليوم فقط — إيقاع آمن يحمي تقييم المدونة",
-          "خطة مواضيع وكلمات مفتاحية جاهزة قبل بدء النشر",
-          "مدة التنفيذ: 100 يوم من تاريخ نشر أول مقال",
-          "متابعة مجانية معك في خطوات التقديم لأدسنس",
-          "طريقة السداد: ثلاث دفعات — 650 ريال مقدم، 550 ريال عند المقال الخامس والثلاثين، 550 ريال عند المقال السبعين.",
-        ].join("\n"),
-      },
-    ],
-  },
-  // One-off custom deal (LINK — Saudi tutoring marketplace: web platform +
-  // native iPhone/Android apps). Two packages since 2026-09-26: المتكاملة 9,900
-  // (one month support; was 11,000 until 2026-09-25) and الذهبية 14,700
-  // (full-year support). A 2,600 settlement for an earlier deal is deducted
-  // from either as a discount (was 2,590 + 10 waived) — net 7,300 / 12,100. The settlement itself is applied
-  // automatically on acceptance, see PACKAGE_SETTLEMENTS in
-  // lib/packageStages.js. The stable service key remains "link"; display
-  // detection accepts both the current name and historical saved names.
-  link: {
-    projectTitle: "منصة مُدرسي",
-    packages: [
-      {
-        name: "باقة مُدرسي المتكاملة|منصة ويب **مع تطبيق iPhone وتطبيق Android**",
-        price: 9900,
-        original_price: 15000,
-        is_featured: false,
-        features: [
-          "منصة ويب متكاملة تربط المعلمين بالطلاب وأولياء الأمور",
-          "**تطبيق iPhone وتطبيق Android أصليان (Native) على نفس الحسابات وقاعدة البيانات**",
-          "تسجيل المعلمين والطلاب وأولياء الأمور وملفاتهم الشخصية",
-          "رفع مؤهلات المعلمين، ونظام مراجعة واعتماد الحسابات",
-          "بحث متقدم وفلاتر، وتحديد الموقع والأحياء عبر GPS",
-          "المفضلة وطلبات التواصل والشات الفوري",
-          "التقييمات والبلاغات ورفع الصور",
-          "الاشتراكات والدفع الإلكتروني والإشعارات",
-          "لوحة إدارة شاملة مع الأمان والصلاحيات",
-          "نشر التطبيقين على App Store وGoogle Play",
-          "مدة التنفيذ: حوالي شهرين — شهر لمنصة الويب وشهر للتطبيقين",
-          "دعم فني لمدة شهر بعد التسليم",
-          "طريقة السداد: يُخصم من قيمة الباقة 2,600 ريال تسوية لمستحقات سابقة، ليصبح الصافي 7,300 ريال على ثلاث دفعات: 2,500 عند توقيع العقد، 2,500 عند إطلاق منصة الويب، 2,300 عند نشر التطبيقين على المتاجر.",
-        ].join("\n"),
-      },
-      {
-        name: "باقة مُدرسي الذهبية|كل مميزات المتكاملة **+ دعم فني كامل لمدة سنة**",
-        price: 14700,
-        original_price: 20000,
-        is_featured: false,
-        features: [
-          "كل مميزات باقة مُدرسي المتكاملة",
-          "**دعم فني كامل لمدة سنة كاملة بعد التسليم**",
-          "صيانة مستمرة وإصلاح أي مشكلة في المنصة والتطبيقين",
-          "إضافة مميزات وتحسينات جديدة طوال السنة",
-          "تحديث التطبيقين مع كل إصدار جديد من iOS وAndroid ومتطلبات المتاجر",
-          "متابعة أداء المنصة وأمانها طوال السنة",
-          "مدة التنفيذ: حوالي شهرين — شهر لمنصة الويب وشهر للتطبيقين",
-          "طريقة السداد: يُخصم من قيمة الباقة 2,600 ريال تسوية لمستحقات سابقة، ليصبح الصافي 12,100 ريال على ثلاث دفعات: 4,100 عند توقيع العقد، 4,000 عند إطلاق منصة الويب، 4,000 عند نشر التطبيقين على المتاجر.",
-        ].join("\n"),
-      },
-    ],
-  },
-  // One-off custom deal (Urs — pharmacy SaaS platform), not a general-purpose
-  // template like blogger. Kept here anyway so it's ready to auto-generate
-  // the moment this client is invited, instead of being built by hand.
-  // Competitive/bid pricing — deliberately tighter margin, agreed explicitly
-  // for this deal.
-  pharmacy: {
-    projectTitle: "منصة Urs SaaS لإدارة الصيدليات",
-    packages: [
-      {
-        name: "الباقة الاحترافية|إدارة ذكية متكاملة لصيدلياتك",
-        price: 10000,
-        original_price: 15000,
-        is_featured: false,
-        features: [
-          "كاشير لإتمام عمليات البيع",
-          "إدارة الأصناف والمخزون والفروع",
-          "تنبيهات النفاد وقرب انتهاء الصلاحية",
-          "فواتير إلكترونية QR",
-          "إدارة مشتريات وموردين ومرتجعات",
-          "صلاحيات المستخدمين المتعددة حسب الدور",
-          "الجرد والدفعات وتواريخ الصلاحية",
-          "لوحة إدارة شاملة ومحاسبة للمبيعات والمشتريات",
-          "دعم فني لمدة شهر بعد التسليم",
-          "طريقة السداد: خمس دفعات. كل دفعة 2,000 ريال.",
-        ].join("\n"),
-      },
-      {
-        name: "الباقة المميزة|كل صيدلياتك بلمسة واحدة",
-        price: 15000,
-        original_price: 20000,
-        is_featured: false,
-        features: [
-          "كل مميزات الباقة الاحترافية",
-          "تطبيق جوال للآيفون والأندرويد لمتابعة المبيعات والتقارير",
-          "إشعارات فورية للمخزون والمبيعات",
-          "دعم فني لمدة 3 أشهر بعد التسليم",
-          "طريقة السداد: خمس دفعات. كل دفعة 3,000 ريال.",
-        ].join("\n"),
-      },
-      {
-        name: "الباقة الماسية|تجربة تشغيل بلا حدود",
-        price: 20000,
-        original_price: 25000,
-        is_featured: false,
-        features: [
-          "كل مميزات الباقة المميزة",
-          "تطبيق Mac وWindows للكاشير والإدارة والتقارير",
-          "تطبيق iPad للاستخدام المرن داخل الصيدلية",
-          "ربط كامل بين التطبيقات والبيانات",
-          "دعم فني لمدة سنة كاملة بعد التسليم",
-          "طريقة السداد: خمس دفعات. كل دفعة 4,000 ريال.",
-        ].join("\n"),
-      },
-    ],
-  },
-};
+// ══════════════════ Default proposal & service templates ══════════════════
+// Defined in src/lib/service-templates.js so inviteClient() and the admin
+// proposal preview always share the exact same single source of truth.
 
 // ── Creates the default 3-package proposal for a client, only if they don't
 // already have one (so re-inviting an existing client never duplicates it).
@@ -431,7 +247,7 @@ export async function inviteClient(formData) {
   revalidatePath("/admin");
 
   // Same single link as the email (see the invalidation note above).
-  return { ok: true, loginUrl: actionUrl, full_name, phone };
+  return { ok: true, clientId: userId, loginUrl: actionUrl, full_name, phone };
 }
 
 // ── Create a project with its stages for an existing client. ──

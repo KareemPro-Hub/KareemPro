@@ -567,9 +567,15 @@ const VIDEO_PORTFOLIO_TITLES = new Set([
   "ريلز وسناب",
 ]);
 
-export default function OnboardingFunnel({ clientName, about, portfolio, testimonials, proposal: savedProposal }) {
+export default function OnboardingFunnel({
+  clientName,
+  about,
+  portfolio,
+  testimonials,
+  proposal: savedProposal,
+  previewOnly = false,
+}) {
   const proposal = modarresiDisplayData(savedProposal);
-  const [stepIndex, setStepIndex] = useState(0);
   const [selectedPackageId, setSelectedPackageId] = useState(null);
   const [showReject, setShowReject] = useState(false);
   const [signerName, setSignerName] = useState("");
@@ -612,6 +618,7 @@ export default function OnboardingFunnel({ clientName, about, portfolio, testimo
           // then the packages. No "about us", no team, no testimonials.
           ALL_STEPS.filter((s) => s.id === "portfolio" || s.id === "proposal")
         : ALL_STEPS;
+  const [stepIndex, setStepIndex] = useState(() => (previewOnly ? steps.length - 1 : 0));
   const currentStepId = steps[stepIndex]?.id;
   const proposalStepIndex = steps.length - 1;
 
@@ -633,6 +640,7 @@ export default function OnboardingFunnel({ clientName, about, portfolio, testimo
   }
 
   function handleAccept() {
+    if (previewOnly) return;
     setError(null);
     const parts = signerName.trim().split(/\s+/).filter(Boolean);
     if (!agree) {
@@ -659,6 +667,7 @@ export default function OnboardingFunnel({ clientName, about, portfolio, testimo
   }
 
   function handleReject() {
+    if (previewOnly) return;
     setError(null);
     if (rejectReason.trim().length < 3) {
       setError("اكتب سبب الرفض من فضلك");
@@ -1149,9 +1158,9 @@ export default function OnboardingFunnel({ clientName, about, portfolio, testimo
                   type="button"
                   className="btn btn-primary btn-sm"
                   onClick={handleReject}
-                  disabled={isPending}
+                  disabled={previewOnly || isPending}
                 >
-                  {isPending ? "جارِ الإرسال..." : "تأكيد الرفض"}
+                  {previewOnly ? "للمعاينة فقط" : isPending ? "جارِ الإرسال..." : "تأكيد الرفض"}
                 </button>
               </div>
             </>
@@ -1689,6 +1698,7 @@ export default function OnboardingFunnel({ clientName, about, portfolio, testimo
                   id="agree"
                   checked={agree}
                   onChange={(e) => setAgree(e.target.checked)}
+                  disabled={previewOnly}
                 />
                 <label htmlFor="agree">قرأت بنود العقد أعلاه وأوافق عليها بالكامل.</label>
               </div>
@@ -1700,12 +1710,27 @@ export default function OnboardingFunnel({ clientName, about, portfolio, testimo
                   value={signerName}
                   onChange={(e) => setSignerName(e.target.value)}
                   placeholder="مثال: محمد أحمد علي"
+                  disabled={previewOnly}
                 />
               </div>
 
+              {previewOnly && (
+                <div
+                  className="notice"
+                  style={{
+                    marginBottom: "0.9rem",
+                    background: "rgba(255,168,38,0.12)",
+                    border: "1px solid rgba(193,89,10,0.3)",
+                    color: "#7a3b08",
+                  }}
+                >
+                  وضع المعاينة فقط — التوقيع معطّل هنا لحماية بيانات العملاء، ولن يُحفظ أي إجراء.
+                </div>
+              )}
+
               {error && <div className="notice notice-error">{error}</div>}
 
-              <div style={{ display: "flex", gap: "0.7rem" }}>
+              <div style={{ display: "flex", gap: "0.7rem", flexWrap: "wrap" }}>
                 <button
                   type="button"
                   className="btn btn-outline btn-sm"
@@ -1721,9 +1746,9 @@ export default function OnboardingFunnel({ clientName, about, portfolio, testimo
                   type="button"
                   className="btn btn-primary btn-sm"
                   onClick={handleAccept}
-                  disabled={isPending}
+                  disabled={previewOnly || isPending}
                 >
-                  {isPending ? "جارِ التوقيع..." : "أوافق على بركة الله"}
+                  {previewOnly ? "للمعاينة فقط — التوقيع معطّل" : isPending ? "جارِ التوقيع..." : "أوافق على بركة الله"}
                 </button>
               </div>
             </>

@@ -51,7 +51,21 @@ export default async function ClientProposalPage({ params }) {
 
       {proposal ? (
         <div className="card">
-          <span className="tag">{STATUS_LABEL[proposal.status] || proposal.status}</span>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "10px" }}>
+            <span className="tag">{STATUS_LABEL[proposal.status] || proposal.status}</span>
+            <a
+              href={`/admin/preview/proposal?clientId=${encodeURIComponent(client.id)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline btn-sm"
+              style={{ display: "inline-flex", alignItems: "center", gap: "6px", textDecoration: "none" }}
+            >
+              <svg className="ui-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <use href="/icons/ui.svg#eye"></use>
+              </svg>
+              معاينة كما يراه العميل
+            </a>
+          </div>
           <h2 className="title" style={{ marginTop: "0.7rem", fontSize: "1.15rem" }}>
             {proposal.project_title}
           </h2>
