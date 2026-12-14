@@ -38,6 +38,29 @@ export function sessionMatches(session,order) {
 export function sessionExpired(session) {
  return session?.isExpired===true||session?.status==='expired';
 }
+
+export const CARD_PAYMENT_METHODS = ['card'];
+
+function isCardOnly(methods) {
+ return methods?.length === 1 && (methods[0]?.type ?? methods[0]) === 'card';
+}
+
+export async function restrictOpenCheckoutToCard(session, order, xpay) {
+ if (!sessionMatches(session, order)) throw Error('Payment snapshot mismatch');
+ if (session.status !== 'open' || sessionExpired(session) || session.paymentStatus === 'paid' ||
+   isCardOnly(session.paymentMethodTypes)) return session;
+
+ const updated = await xpay('/checkout/sessions/' + session.id, {
+  method: 'PATCH',
+  body: { paymentMethodTypes: CARD_PAYMENT_METHODS },
+ });
+ if (!sessionMatches(updated, order)) throw Error('Payment snapshot mismatch');
+ if (updated.paymentMethodTypes && !isCardOnly(updated.paymentMethodTypes)) {
+  throw Error('Unexpected checkout payment methods');
+ }
+ return updated;
+}
+
 export function safeCheckoutUrl(value) {
  try {const u=new URL(value);return u.protocol==='https:'&&u.hostname==='checkout.xpay.app'&&u.pathname.startsWith('/c/');}catch{return false;}
 }

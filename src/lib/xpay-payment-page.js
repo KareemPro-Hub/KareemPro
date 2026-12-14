@@ -2,7 +2,7 @@ import 'server-only';
 import { createAdminClient, createClient } from '@/lib/supabase/server';
 import { paymentPublicKey, selectedPayment, xpay, confirmSession } from './xpay-server';
 import { checkoutPath, checkoutPriceMatches } from './checkout';
-import { sessionMatches, sessionExpired, safeCheckoutUrl } from './xpay.mjs';
+import { restrictOpenCheckoutToCard, sessionExpired, safeCheckoutUrl } from './xpay.mjs';
 import { paymentDisplay } from './payment-display';
 
 // A session identifier is a provider checkout link, not an authorization bypass.
@@ -22,8 +22,8 @@ export async function loadPaymentPage(id) {
   if (order.status === 'paid') return { redirect: result };
   const back = checkoutPath(order);
   if (order.status !== 'pending') return { redirect: back };
-  const session = await xpay('/checkout/sessions/' + id);
-  if (!sessionMatches(session, order)) throw Error('Payment snapshot mismatch');
+  const current = await xpay('/checkout/sessions/' + id);
+  const session = await restrictOpenCheckoutToCard(current, order, xpay);
   await confirmSession(session, 'reconcile:' + id);
   if (session.paymentStatus === 'paid' || session.status === 'complete') return { redirect: result };
   if (sessionExpired(session)) return { redirect: back };

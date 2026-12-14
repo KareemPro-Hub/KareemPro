@@ -43,7 +43,7 @@ export default function PaymentForm({ publicKey, clientSecret, sessionId, amount
         update(instance);
         if (instance.status.type !== 'open') return;
         elements = instance.getElements();
-        element = elements.create('payment');
+        element = elements.create('payment', { layout: 'tabs' });
         element.on('ready', () => { if (!cancelled) { clearTimeout(loadTimer); setLoaded(true); setError(''); } });
         element.on('change', event => { paymentComplete.current = event.complete; update(event.session); });
         element.on('loaderror', () => { if (!cancelled) { setReady(false); setError('تعذر تحميل وسائل الدفع. أعد تحميل الصفحة للمحاولة مجددًا.'); } });
@@ -70,7 +70,7 @@ export default function PaymentForm({ publicKey, clientSecret, sessionId, amount
     try {
       const response = await checkout.current.confirm({ customerDetails: { name: form.get('name').trim(), email: form.get('email').trim(), phone: form.get('phone').trim() }, redirect: 'always' });
       if (response.type === 'success') { window.location.assign(result); return; }
-      setError('لم تكتمل عملية الدفع. راجع بياناتك وحاول مجددًا، أو اختر وسيلة دفع أخرى.');
+      setError('لم تكتمل عملية الدفع. راجع بيانات بطاقتك وحاول مجددًا.');
     } catch {
       setError('تعذر الاتصال. تحقّق من حالة السداد قبل المحاولة مجددًا.');
     } finally {
@@ -85,6 +85,7 @@ export default function PaymentForm({ publicKey, clientSecret, sessionId, amount
       <label htmlFor="payer-name">الاسم الكامل</label><input id="payer-name" name="name" autoComplete="name" required maxLength={150} />
       <label htmlFor="payer-email">البريد الإلكتروني</label><input id="payer-email" name="email" type="email" dir="ltr" autoComplete="email" required maxLength={254} />
       <label htmlFor="payer-phone">رقم الجوال مع رمز الدولة</label><input id="payer-phone" name="phone" type="tel" dir="ltr" autoComplete="tel" placeholder="+966 5xxxxxxxx" required maxLength={30} />
+      <img src="/payments/visa.png" alt="Visa" width="48" height="24" style={{ objectFit: 'contain' }} />
       <div ref={container} className="payment-element" aria-label="وسائل الدفع" />
       {!loaded && !error && <p role="status">جاري تجهيز وسائل الدفع…</p>}
       <p className="payment-final-error" role="alert">{error}</p>

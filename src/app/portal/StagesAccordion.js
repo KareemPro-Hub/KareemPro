@@ -112,9 +112,6 @@ export default function StagesAccordion({ clientTimeline, clientCurrentIdx, isPr
                         <a className="payment-request-link" href={`/checkout?stage=${encodeURIComponent(stage.id)}`} aria-label={`دفع آمن — ${stage.title}`}>دفع آمن</a>
                         <div className="stage-payment-methods" aria-label="وسائل الدفع">
                           <span><img src="/payments/visa.png" alt="Visa" width="48" height="24" /></span>
-                          <span><img src="/payments/mastercard.png" alt="Mastercard" width="48" height="24" /></span>
-                          <span><img src="/payments/fawry.webp" alt="فوري" width="48" height="24" /></span>
-                          <span><img src="/payments/valu.svg" alt="ValU" width="48" height="24" /></span>
                         </div>
                       </div>
                     )}

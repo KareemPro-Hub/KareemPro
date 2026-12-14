@@ -23,18 +23,28 @@ function load(file, mocks = {}) {
   const db = { from() { const q = { select() { return q; }, eq() { return q; }, neq() { return q; }, maybeSingle: async () => ({ data: order }), single: async () => ({ data: order }), upsert(value) { changes++; order ||= { ...value, status: 'pending' }; return q; }, update(value) { changes++; Object.assign(order, value); return q; }, then(resolve) { return Promise.resolve({ error: null }).then(resolve); } }; return q; } };
   const server = {
     paymentPublicKey: () => publicKey, selectedPayment: async () => selectedNow,
-    xpay: async (url, options) => { providerCalls.push({ url, options }); return session; },
+    xpay: async (url, options) => {
+      providerCalls.push({ url, options });
+      if (options?.method === 'PATCH') session.paymentMethodTypes = [{ type: 'card' }];
+      return session;
+    },
     confirmSession: async value => { assert(xp.sessionMatches(value, order)); },
     paymentsReady: () => true, customPaymentsReady: () => true,
   };
   const page = load('src/lib/xpay-payment-page.js', { 'server-only': {}, '@/lib/supabase/server': { createAdminClient: () => db, createClient: async () => ({ auth: { getUser: async () => ({ data: { user } }) } }) }, './xpay-server': server, './checkout': checkout, './xpay.mjs': xp, './payment-display': display });
   function reset() {
     order = { ...base }; user = { id: 'owner' }; changes = 0; providerCalls = []; selectedNow = selected; publicKey = 'pk_test_local_only';
-    session = { id: base.session_id, uiMode: 'custom', clientSecret: 'test_only_client_secret', metadata: { order_id: base.id }, currency: 'EGP', amountTotal: base.amount_egp_minor, livemode: false, status: 'open', paymentStatus: 'unpaid', isExpired: false };
+    session = { id: base.session_id, uiMode: 'custom', clientSecret: 'test_only_client_secret', metadata: { order_id: base.id }, currency: 'EGP', amountTotal: base.amount_egp_minor, livemode: false, status: 'open', paymentStatus: 'unpaid', isExpired: false, paymentMethodTypes: [{ type: 'card' }] };
   }
   reset(); assert.equal(await page.loadPaymentPage('../bad'), null); assert.equal(providerCalls.length, 0);
   for (const id of [null, 'intruder']) { reset(); user = id ? { id } : null; assert.equal(await page.loadPaymentPage(base.session_id), null); assert.equal(providerCalls.length, 0); }
   reset(); const loaded = await page.loadPaymentPage(base.session_id); assert.equal(loaded.display.amountSar, 200); assert.equal(loaded.clientSecret, session.clientSecret); assert.equal(loaded.display.heading, 'مدونة تيك فيكسر — TechFixer «الباقة الاحترافية»'); assert(!JSON.stringify(loaded).includes('owner'));
+  reset(); session.paymentMethodTypes = [{ type: 'card' }, { type: 'fawry' }, { type: 'valu' }];
+  assert.equal((await page.loadPaymentPage(base.session_id)).clientSecret, session.clientSecret);
+  assert.deepEqual(providerCalls[1], { url: '/checkout/sessions/' + base.session_id, options: { method: 'PATCH', body: { paymentMethodTypes: ['card'] } } });
+  reset(); Object.assign(session, { status: 'complete', paymentMethodTypes: [{ type: 'fawry' }] });
+  assert.match((await page.loadPaymentPage(base.session_id)).redirect, /checkout\/result/);
+  assert.equal(providerCalls.length, 1);
   for (const change of [{ amountTotal: 1 }, { currency: 'SAR' }, { livemode: true }, { metadata: { order_id: 'wrong' } }]) { reset(); Object.assign(session, change); await assert.rejects(page.loadPaymentPage(base.session_id), /snapshot/); }
   for (const change of [{ status: 'complete' }, { paymentStatus: 'paid' }]) { reset(); Object.assign(session, change); assert.equal((await page.loadPaymentPage(base.session_id)).redirect, '/checkout/result?session_id=cs_test_local'); }
   reset(); session.isExpired = true; assert.equal((await page.loadPaymentPage(base.session_id)).redirect, checkout.checkoutPath(order));
@@ -52,6 +62,7 @@ function load(file, mocks = {}) {
   assert.equal(response.status, 303); assert.equal(response.headers.get('location'), 'https://kareempro.com/checkout/pay?session_id=cs_test_local');
   const body = providerCalls.find(call => call.options?.body)?.options.body;
   assert.equal(body.uiMode, 'custom'); assert.equal(body.currency, 'EGP'); assert.equal(body.lineItems[0].priceData.unitAmount, 298457); assert.equal(body.feeConfig.feesPassThrough, false);
+  assert.deepEqual(body.paymentMethodTypes, ['card']);
   for (const field of ['nameCollection', 'phoneNumberCollection', 'cancelUrl', 'submitType']) assert(!Object.hasOwn(body, field));
   assert.equal(order.checkout_url, null);
   reset(); const reuse = await api.POST(request()); assert.equal(reuse.status, 303); assert.equal(reuse.headers.get('location'), 'https://kareempro.com/checkout/pay?session_id=cs_test_local'); assert(!providerCalls.some(call => call.options?.body));

@@ -9,8 +9,8 @@ export function paymentPublicKey(live){
  return typeof key==='string'&&new RegExp('^pk_'+(live?'live':'test')+'_[A-Za-z0-9]+$').test(key)?key:null;
 }
 export function customPaymentsReady(live){return process.env.XPAY_CUSTOM_CHECKOUT==='true'&&!!paymentPublicKey(live);}
-export async function xpay(path,{body,idempotencyKey}={}){
- const response=await fetch('https://api.xpay.app'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+(path.includes('cs_test_')?process.env.XPAY_TEST_SECRET_KEY:process.env.XPAY_SECRET_KEY),'Content-Type':'application/json',...(idempotencyKey?{'Idempotency-Key':idempotencyKey}:{})},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',signal:AbortSignal.timeout(15000)});
+export async function xpay(path,{body,idempotencyKey,method=body?'POST':'GET'}={}){
+ const response=await fetch('https://api.xpay.app'+path,{method,headers:{Authorization:'Bearer '+(path.includes('cs_test_')?process.env.XPAY_TEST_SECRET_KEY:process.env.XPAY_SECRET_KEY),'Content-Type':'application/json',...(idempotencyKey?{'Idempotency-Key':idempotencyKey}:{})},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',signal:AbortSignal.timeout(15000)});
  if(!response.ok) throw Error('Xpay request failed: '+response.status);
  return response.json();
 }

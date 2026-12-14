@@ -38,7 +38,7 @@ function load(file, mocks = {}, fetch = () => { throw Error('Network forbidden')
       confirmSession: async value => { assert(xp.sessionMatches(value, order)); if (xp.sessionExpired(value)) order.status = 'expired'; } },
   });
   const request = (quote, origin = 'https://kareempro.com') => new Request('https://kareempro.com/api/xpay/checkout', { method: 'POST', headers: { origin }, body: new URLSearchParams({ quote }) });
-  function reset(existing) { order = existing; writes = 0; selectedCalls = 0; calls = []; allowed = true; ready = true; session = { id: 'cs_test_local', metadata: { order_id: base.id }, amountTotal: base.amount_egp_minor, currency: 'EGP', livemode: false, status: 'open', paymentStatus: 'unpaid', url: 'https://checkout.xpay.app/c/cs_test_local' }; }
+  function reset(existing) { order = existing; writes = 0; selectedCalls = 0; calls = []; allowed = true; ready = true; session = { id: 'cs_test_local', metadata: { order_id: base.id }, amountTotal: base.amount_egp_minor, currency: 'EGP', livemode: false, status: 'open', paymentStatus: 'unpaid', url: 'https://checkout.xpay.app/c/cs_test_local', paymentMethodTypes: [{ type: 'card' }] }; }
   // Even years-old signed pages recover via a fresh summary, never stale pricing.
   for (const days of [1, 2, 7, 3650]) for (const fields of [base, { ...base, stage_id: null, service_id: 'web', tier_key: 'professional' }, { ...base, stage_id: null, service_id: 'web', tier: 0 }]) {
     reset(); const token = xp.signQuote(fields, secret, Date.now() - days * 86400000);
@@ -63,6 +63,7 @@ function load(file, mocks = {}, fetch = () => { throw Error('Network forbidden')
   assert.equal((await api.POST(request(fresh))).headers.get('location'), session.url); assert.equal(calls.length, 1);
   session.paymentStatus = 'paid'; assert.match((await api.POST(request(fresh))).headers.get('location'), /checkout\/result\?session_id=cs_test_local$/);
   reset(); assert.equal((await api.POST(request(fresh))).headers.get('location'), session.url); assert.equal(calls[0].options.body.lineItems[0].priceData.unitAmount, base.amount_egp_minor);
+  assert.deepEqual(calls[0].options.body.paymentMethodTypes, ['card']);
   assert.equal(calls[0].options.body.lineItems[0].priceData.productData.name, '\u2067\u2066125\u2069\u00a0ريال\u00a0سعودي\u2069');
   assert.equal(calls[0].options.body.lineItems[0].priceData.productData.description, base.title);
   assert.equal(checkout.hostedPaymentTitle(base, { currency: 'EGP' }), base.title);
