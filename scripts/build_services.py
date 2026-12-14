@@ -323,10 +323,10 @@ def page(k):
       <a class="btn btn-ghost" href="#proof">{down}شاهد نماذج حقيقية</a>
     </div>
     <div class="trust">
-      <div><b data-count="11" data-prefix="+">0</b>سنة خبرة</div>
-      <div><b data-count="50" data-prefix="+">0</b>جهة وثقت بنا</div>
-      <div><b data-count="2000" data-prefix="+">0</b>عميل خدمناه</div>
-      <div><b data-count="100" data-suffix="%">0</b>ملكية كاملة لك</div>
+      <div><b data-count="11" data-prefix="+">+11</b>سنة خبرة</div>
+      <div><b data-count="50" data-prefix="+">+50</b>جهة وثقت بنا</div>
+      <div><b data-count="2000" data-prefix="+">+2000</b>عميل خدمناه</div>
+      <div><b data-count="100" data-suffix="%">100%</b>ملكية كاملة لك</div>
     </div>
   </div>
 </header>
@@ -465,10 +465,10 @@ def hub():
     <p class="lead">متجر إلكتروني · منصة تعليمية · نظام حجز مواعيد · بوابة عملاء · منصة جمعية · مدونة ربحية — اختر الأقرب لنشاطك.</p>
     <div class="svc-grid">{cards}</div>
     <div class="trust">
-      <div><b data-count="11" data-prefix="+">0</b>سنة خبرة</div>
-      <div><b data-count="50" data-prefix="+">0</b>جهة وثقت بنا</div>
-      <div><b data-count="2000" data-prefix="+">0</b>عميل خدمناه</div>
-      <div><b data-count="100" data-suffix="%">0</b>ملكية كاملة لك</div>
+      <div><b data-count="11" data-prefix="+">+11</b>سنة خبرة</div>
+      <div><b data-count="50" data-prefix="+">+50</b>جهة وثقت بنا</div>
+      <div><b data-count="2000" data-prefix="+">+2000</b>عميل خدمناه</div>
+      <div><b data-count="100" data-suffix="%">100%</b>ملكية كاملة لك</div>
     </div>
   </div>
 </header>

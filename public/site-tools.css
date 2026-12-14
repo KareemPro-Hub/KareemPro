@@ -82,3 +82,6 @@ footer.site-footer{border-top:1px solid rgba(168,136,168,.2);padding:38px 20px c
 .nav-links a,.section-nav a{display:inline-flex;align-items:center;border:1px solid transparent;border-radius:11px;padding:7px 10px;margin:-8px -11px;transition:border-color .18s,color .18s,background-color .18s}
 .nav-links a.is-active,.section-nav a.is-active{border-color:#ffa826;color:#ffd08a;background:rgba(255,168,38,.09)}
 .nav-links a:focus-visible,.section-nav a:focus-visible{outline:2px solid #ffa826;outline-offset:3px}
+
+/* Accessible search and assistive text */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
