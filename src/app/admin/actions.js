@@ -81,8 +81,6 @@ export async function markAdminNotificationRead(notificationId) {
     .eq("for_admin", true);
   if (error) throw new Error(error.message);
   revalidatePath("/admin");
-  revalidatePath("/admin/clients");
-  revalidatePath(`/admin/proposal/${userId}`);
 }
 
 // ── Admin marks all of their notifications as read at once. ──
@@ -96,8 +94,6 @@ export async function markAllAdminNotificationsRead() {
     .is("read_at", null);
   if (error) throw new Error(error.message);
   revalidatePath("/admin");
-  revalidatePath("/admin/clients");
-  revalidatePath(`/admin/proposal/${userId}`);
 }
 
 // ── Admin permanently clears (deletes) all of their notifications, read or
@@ -108,8 +104,6 @@ export async function clearAllAdminNotifications() {
   const { error } = await admin.from("notifications").delete().eq("for_admin", true);
   if (error) throw new Error(error.message);
   revalidatePath("/admin");
-  revalidatePath("/admin/clients");
-  revalidatePath(`/admin/proposal/${userId}`);
 }
 
 // ══════════════════ Default proposal & service templates ══════════════════
@@ -309,8 +303,6 @@ export async function createProject(formData) {
   if (stagesError) throw new Error(stagesError.message);
 
   revalidatePath("/admin");
-  revalidatePath("/admin/clients");
-  revalidatePath(`/admin/proposal/${userId}`);
   redirect(`/admin/projects/${project.id}`);
 }
 
@@ -746,8 +738,6 @@ export async function applyProjectDiscount(formData) {
   revalidatePath("/admin/clients");
   revalidatePath("/admin/wallet");
   revalidatePath("/admin");
-  revalidatePath("/admin/clients");
-  revalidatePath(`/admin/proposal/${userId}`);
   revalidatePath("/portal");
 
   // Handed back so the admin UI can open WhatsApp with the discount message
@@ -814,8 +804,6 @@ export async function cancelProjectDiscount(projectId) {
   revalidatePath("/admin/clients");
   revalidatePath("/admin/wallet");
   revalidatePath("/admin");
-  revalidatePath("/admin/clients");
-  revalidatePath(`/admin/proposal/${userId}`);
   revalidatePath("/portal");
 }
 
@@ -943,8 +931,6 @@ export async function updateProjectStatus(projectId, status) {
   if (error) throw new Error(error.message);
 
   revalidatePath("/admin");
-  revalidatePath("/admin/clients");
-  revalidatePath(`/admin/proposal/${userId}`);
   revalidatePath("/admin/projects");
   revalidatePath("/admin/delivery");
   revalidatePath(`/admin/projects/${projectId}`);
@@ -964,8 +950,6 @@ export async function deleteProject(projectId) {
   if (error) throw new Error(error.message);
 
   revalidatePath("/admin");
-  revalidatePath("/admin/clients");
-  revalidatePath(`/admin/proposal/${userId}`);
   revalidatePath("/admin/projects");
   revalidatePath("/admin/delivery");
   revalidatePath("/portal");
@@ -1041,8 +1025,6 @@ export async function updateClient(formData) {
   if (error) throw new Error(error.message);
 
   revalidatePath("/admin");
-  revalidatePath("/admin/clients");
-  revalidatePath(`/admin/proposal/${userId}`);
   revalidatePath("/admin/clients");
 }
 
@@ -1212,8 +1194,6 @@ export async function createProposal(formData) {
   if (packagesError) throw new Error(packagesError.message);
 
   revalidatePath("/admin");
-  revalidatePath("/admin/clients");
-  revalidatePath(`/admin/proposal/${userId}`);
   redirect("/admin");
 }
 
@@ -1226,8 +1206,6 @@ export async function deleteProposal(proposalId) {
   const { error } = await admin.from("proposals").delete().eq("id", proposalId);
   if (error) throw new Error(error.message);
   revalidatePath("/admin");
-  revalidatePath("/admin/clients");
-  revalidatePath(`/admin/proposal/${userId}`);
 }
 
 // ══════════════════ Project files (real uploads/deliverables) ══════════════════
