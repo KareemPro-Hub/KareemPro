@@ -7,7 +7,7 @@ import { publicProposalPackages } from "@/lib/public-offers";
 
 // Stable service list used in "Add New Client" and the protected admin preview.
 export const SERVICE_OPTIONS = [
-  { value: "zawyati-growth", label: "تطوير مدونة زاويتي (30 مقال + يوتيوب + سوشيال)" },
+  { value: "zawyati-growth", label: "إدارة محتوى زاويتي" },
   { value: "health-first", label: "مدونة صحتك أولًا" },
   { value: "blog-review", label: "تقديم مدونة للمراجعة" },
   { value: "zawyati", label: "مدونة زاويتي" },

@@ -498,7 +498,7 @@ const SERVICE_ABOUT_OVERRIDES = {
 };
 
 const SERVICE_META = {
-  "zawyati-growth": { partyRole: "صاحب مدونة زاويتي", serviceLine: "تطوير مدونة زاويتي وإدارة المحتوى وقناة يوتيوب ووسائل التواصل الاجتماعي" },
+  "zawyati-growth": { partyRole: "صاحب مدونة زاويتي", serviceLine: "إدارة محتوى مدونة زاويتي وقناة يوتيوب ووسائل التواصل الاجتماعي" },
   "health-first": { partyRole: "صاحب مدونة صحتك أولًا", serviceLine: "إنشاء وتجهيز مدونة Health First – صحتك أولًا" },
   "blog-review": { partyRole: "صاحب المدونة", serviceLine: "إصلاح وتهيئة المدونة وتقديمها للمراجعة في Google AdSense" },
   zawyati: { partyRole: "صاحب مدونة زاويتي", serviceLine: "تطوير مدونة زاويتي الحالية حسب الباقة المختارة" },
@@ -995,7 +995,7 @@ export default function OnboardingFunnel({
                         </div>
                         {!isBlogger && deliveryNote}
                         <div className="package-launch-note">
-                          {isZawyatiGrowthOffer ? "باقة تطوير شهرية شاملة ❤️" : isBlogger || isZawyatiOffer || isBlogReviewOffer || isHealthFirstOffer ? "سعر خاص جدًا لأول تعاون ❤️" : techfixerHasContent(pkg.name) ? "خصم خاص جدًا لأول تعاون فقط ❤️" : serviceType === "link" ? "عرض خاص لعملائنا المميزين ❤️" : "أسعار خاصة لأول تعاون ❤️"}
+                          {isZawyatiGrowthOffer ? "إدارة محتوى شهرية شاملة ❤️" : isBlogger || isZawyatiOffer || isBlogReviewOffer || isHealthFirstOffer ? "سعر خاص جدًا لأول تعاون ❤️" : techfixerHasContent(pkg.name) ? "خصم خاص جدًا لأول تعاون فقط ❤️" : serviceType === "link" ? "عرض خاص لعملائنا المميزين ❤️" : "أسعار خاصة لأول تعاون ❤️"}
                         </div>
                         {isBlogger && deliveryNote}
                       </div>

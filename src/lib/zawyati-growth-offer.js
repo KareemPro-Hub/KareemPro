@@ -1,8 +1,8 @@
-export const ZAWYATI_GROWTH_TITLE = "تطوير مدونة زاويتي";
+export const ZAWYATI_GROWTH_TITLE = "إدارة محتوى زاويتي";
 export const ZAWYATI_GROWTH_DURATION = "شهر واحد (30 يومًا)";
 
 const packageName =
-  "باقة تطوير مدونة زاويتي|30 مقالًا + فيديوهان أسبوعيًا على يوتيوب + نشر على وسائل التواصل";
+  "إدارة محتوى زاويتي|30 مقالًا + فيديوهان أسبوعيًا على يوتيوب + نشر على وسائل التواصل";
 
 const zawyatiGrowthFeatures = [
   "**كتابة ونشر 30 مقالًا احترافيًا خلال الشهر** على مدونة زاويتي (بمعدل مقال يوميًا تقريبًا)، متوافقة مع معايير السيو (SEO) وموزّعة على أقسام المدونة.",
@@ -35,7 +35,7 @@ export const ZAWYATI_GROWTH_TEMPLATE = {
 export function isZawyatiGrowth(text) {
   return (
     text === packageName ||
-    /باقة تطوير مدونة زاويتي|30 مقالًا \+ فيديوهان أسبوعيًا|zawyati-growth/i.test(text || "")
+    /إدارة محتوى زاويتي|باقة تطوير مدونة زاويتي|30 مقالًا \+ فيديوهان أسبوعيًا|zawyati-growth/i.test(text || "")
   );
 }
 
