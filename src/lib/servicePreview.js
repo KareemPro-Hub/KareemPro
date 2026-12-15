@@ -47,7 +47,7 @@ export const DEFAULT_PREVIEW = {
 };
 
 const PREVIEW_BY_SERVICE = {
-  "zawyati-growth": { title: "إدارة محتوى زاويتي", description: "40 مقال + 8 فيديوهات يوتيوب + نشر على وسائل التواصل" },
+  "zawyati-growth": { title: "إدارة محتوى زاويتي", description: "30 مقال + 8 فيديوهات يوتيوب + نشر على وسائل التواصل" },
   "health-first": { title: "مدونة صحتك أولًا — Health First", description: "العرض الفني والمالي لإنشاء مدونة طبية احترافية" },
   "blog-review": { title: "تقديم مدونة للمراجعة", description: "الإصلاحات والتهيئة والمحتوى حسب الباقة المختارة" },
   zawyati: { title: "تطوير مدونة زاويتي", description: "العرض الفني والمالي لتطوير مدونتك الحالية" },

@@ -2,7 +2,7 @@
 
 import { isTechfixer, techfixerHasContent, techfixerCardFeatures, techfixerPendingPackage } from "@/lib/techfixer-offer";
 import { isZawyati, zawyatiCardFeatures, ZAWYATI_CARD_REVIEW_TERM, ZAWYATI_REVIEW_TERM } from "@/lib/zawyati-offer";
-import { isZawyatiGrowth, ZAWYATI_GROWTH_DURATION, ZAWYATI_GROWTH_CARD_TERM, ZAWYATI_GROWTH_CONTRACT_TERM } from "@/lib/zawyati-growth-offer";
+import { isZawyatiGrowth, ZAWYATI_GROWTH_DURATION, ZAWYATI_GROWTH_CONTRACT_TERM } from "@/lib/zawyati-growth-offer";
 import { isBlogReview, blogReviewCardFeatures, blogReviewDuration, BLOG_REVIEW_CARD_TERM, BLOG_REVIEW_CONTRACT_TERM } from "@/lib/blog-review-offer";
 import { isHealthFirst, healthFirstPendingPackage, HEALTH_FIRST_TITLE, HEALTH_FIRST_DURATION, HEALTH_FIRST_CARD_TERM, HEALTH_FIRST_CONTRACT_TERM } from "@/lib/health-first-offer";
 
@@ -995,7 +995,7 @@ export default function OnboardingFunnel({
                         </div>
                         {!isBlogger && deliveryNote}
                         <div className="package-launch-note">
-                          {isZawyatiGrowthOffer ? "إدارة محتوى شهرية شاملة ❤️" : isBlogger || isZawyatiOffer || isBlogReviewOffer || isHealthFirstOffer ? "سعر خاص جدًا لأول تعاون ❤️" : techfixerHasContent(pkg.name) ? "خصم خاص جدًا لأول تعاون فقط ❤️" : serviceType === "link" ? "عرض خاص لعملائنا المميزين ❤️" : "أسعار خاصة لأول تعاون ❤️"}
+                          {isZawyatiGrowthOffer ? "الباقة الاحترافية الشاملة" : isBlogger || isZawyatiOffer || isBlogReviewOffer || isHealthFirstOffer ? "سعر خاص جدًا لأول تعاون ❤️" : techfixerHasContent(pkg.name) ? "خصم خاص جدًا لأول تعاون فقط ❤️" : serviceType === "link" ? "عرض خاص لعملائنا المميزين ❤️" : "أسعار خاصة لأول تعاون ❤️"}
                         </div>
                         {isBlogger && deliveryNote}
                       </div>
@@ -1031,7 +1031,9 @@ export default function OnboardingFunnel({
                           {cardStages.map(stage => (
                             <div key={stage.title} style={{ fontWeight: 700 }}><RiyalText tone={pkg.is_featured ? "light" : "dark"}>{`${stage.amount} ريال ${stage.description}`}</RiyalText></div>
                           ))}
-                          <p style={{ margin: "0.6rem 0 0", color: pkg.is_featured ? "#dcd7f8" : "#33405e" }}>{isZawyatiGrowthOffer ? ZAWYATI_GROWTH_CARD_TERM : isHealthFirstOffer ? HEALTH_FIRST_CARD_TERM : isBlogReviewOffer ? BLOG_REVIEW_CARD_TERM : ZAWYATI_CARD_REVIEW_TERM}</p>
+                          {!isZawyatiGrowthOffer && (
+                            <p style={{ margin: "0.6rem 0 0", color: pkg.is_featured ? "#dcd7f8" : "#33405e" }}>{isHealthFirstOffer ? HEALTH_FIRST_CARD_TERM : isBlogReviewOffer ? BLOG_REVIEW_CARD_TERM : ZAWYATI_CARD_REVIEW_TERM}</p>
+                          )}
                         </div>
                       )}
                       <button
