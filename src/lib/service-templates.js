@@ -1,11 +1,13 @@
 import { TECHFIXER_TEMPLATE } from "@/lib/techfixer-offer";
 import { ZAWYATI_TEMPLATE } from "@/lib/zawyati-offer";
+import { ZAWYATI_GROWTH_TEMPLATE } from "@/lib/zawyati-growth-offer";
 import { BLOG_REVIEW_TEMPLATE } from "@/lib/blog-review-offer";
 import { HEALTH_FIRST_TEMPLATE } from "@/lib/health-first-offer";
 import { publicProposalPackages } from "@/lib/public-offers";
 
 // Stable service list used in "Add New Client" and the protected admin preview.
 export const SERVICE_OPTIONS = [
+  { value: "zawyati-growth", label: "تطوير مدونة زاويتي (30 مقال + يوتيوب + سوشيال)" },
   { value: "health-first", label: "مدونة صحتك أولًا" },
   { value: "blog-review", label: "تقديم مدونة للمراجعة" },
   { value: "zawyati", label: "مدونة زاويتي" },
@@ -23,6 +25,7 @@ export const DEFAULT_PROPOSAL_TITLE = "مشروعك مع Kareem Pro";
 export const DEFAULT_PACKAGES = publicProposalPackages("platforms");
 
 export const SERVICE_TEMPLATES = {
+  "zawyati-growth": ZAWYATI_GROWTH_TEMPLATE,
   "health-first": HEALTH_FIRST_TEMPLATE,
   "blog-review": BLOG_REVIEW_TEMPLATE,
   techfixer: TECHFIXER_TEMPLATE,

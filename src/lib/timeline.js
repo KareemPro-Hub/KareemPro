@@ -1,6 +1,7 @@
 
 import { isTechfixer, techfixerTimeline, techfixerHasContent } from "./techfixer-offer";
 import { isZawyati, zawyatiTimeline, zawyatiHasContent } from "./zawyati-offer";
+import { isZawyatiGrowth, zawyatiGrowthTimeline, ZAWYATI_GROWTH_DURATION } from "./zawyati-growth-offer";
 import { isBlogReview, blogReviewTimeline, blogReviewDuration } from "./blog-review-offer";
 import { isHealthFirst, healthFirstTimeline, HEALTH_FIRST_DURATION } from "./health-first-offer";
 import { currentBloggerCountFromName } from "./public-offers";
@@ -404,6 +405,7 @@ const BLOGGER_FULL_CONTENT_STEPS = {
 
 // Full breakdown for the admin, adapted to the project's package.
 export function getAdminTimeline(packageName, packagePrice) {
+  if (isZawyatiGrowth(packageName)) return zawyatiGrowthTimeline();
   if (isHealthFirst(packageName)) return healthFirstTimeline();
   if (isBlogReview(packageName)) return blogReviewTimeline(packageName);
   if (isZawyati(packageName)) return zawyatiTimeline(packageName);
@@ -462,6 +464,7 @@ const DURATION_BY_TIER = {
 };
 
 export function getEstimatedDuration(packageName) {
+  if (isZawyatiGrowth(packageName)) return ZAWYATI_GROWTH_DURATION;
   if (isHealthFirst(packageName)) return HEALTH_FIRST_DURATION;
   if (isBlogReview(packageName)) return blogReviewDuration(packageName);
   if (isZawyati(packageName)) return zawyatiHasContent(packageName) ? "شهر تقريبًا" : "5 أيام تقريبًا";

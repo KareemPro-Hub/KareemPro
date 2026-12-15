@@ -2,6 +2,7 @@
 
 import { isTechfixer } from "@/lib/techfixer-offer";
 import { isZawyati } from "@/lib/zawyati-offer";
+import { isZawyatiGrowth } from "@/lib/zawyati-growth-offer";
 import { isBlogReview } from "@/lib/blog-review-offer";
 import { isHealthFirst } from "@/lib/health-first-offer";
 import {
@@ -823,6 +824,7 @@ export async function updateTimelineStep(projectId, stepKey) {
   const prevIdx = steps.indexOf(project.timeline_step);
   const nextIdx = steps.indexOf(stepKey);
   const isBlogDelivery = (isTechfixer(project.package_name) && stepKey === "techfixer_delivery")
+    || (isZawyatiGrowth(project.package_name) && stepKey === "zawyati_growth_delivery")
     || (isZawyati(project.package_name) && stepKey === "zawyati_delivery")
     || (isBlogReview(project.package_name) && stepKey === "blog_review_delivery")
     || (isHealthFirst(project.package_name) && stepKey === "health_first_delivery");

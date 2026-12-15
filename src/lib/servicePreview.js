@@ -1,6 +1,7 @@
 
 import { isTechfixer } from "./techfixer-offer";
 import { isZawyati } from "./zawyati-offer";
+import { isZawyatiGrowth } from "./zawyati-growth-offer";
 import { isBlogReview } from "./blog-review-offer";
 import { isHealthFirst } from "./health-first-offer";
 // ══════════════════ Link-preview copy per service line ══════════════════
@@ -22,6 +23,7 @@ import { isModarresi } from "./modarresi-branding";
 
 export function detectServiceType(text) {
   const t = text || "";
+  if (isZawyatiGrowth(t)) return "zawyati-growth";
   if (isHealthFirst(t)) return "health-first";
   if (isBlogReview(t)) return "blog-review";
   if (isZawyati(t)) return "zawyati";
@@ -45,6 +47,7 @@ export const DEFAULT_PREVIEW = {
 };
 
 const PREVIEW_BY_SERVICE = {
+  "zawyati-growth": { title: "تطوير مدونة زاويتي", description: "30 مقالًا + فيديوهان أسبوعيًا على يوتيوب + نشر على وسائل التواصل" },
   "health-first": { title: "مدونة صحتك أولًا — Health First", description: "العرض الفني والمالي لإنشاء مدونة طبية احترافية" },
   "blog-review": { title: "تقديم مدونة للمراجعة", description: "الإصلاحات والتهيئة والمحتوى حسب الباقة المختارة" },
   zawyati: { title: "تطوير مدونة زاويتي", description: "العرض الفني والمالي لتطوير مدونتك الحالية" },

@@ -2,6 +2,7 @@
 
 import { isTechfixer, techfixerHasContent, techfixerCardFeatures, techfixerPendingPackage } from "@/lib/techfixer-offer";
 import { isZawyati, zawyatiCardFeatures, ZAWYATI_CARD_REVIEW_TERM, ZAWYATI_REVIEW_TERM } from "@/lib/zawyati-offer";
+import { isZawyatiGrowth, ZAWYATI_GROWTH_DURATION, ZAWYATI_GROWTH_CARD_TERM, ZAWYATI_GROWTH_CONTRACT_TERM } from "@/lib/zawyati-growth-offer";
 import { isBlogReview, blogReviewCardFeatures, blogReviewDuration, BLOG_REVIEW_CARD_TERM, BLOG_REVIEW_CONTRACT_TERM } from "@/lib/blog-review-offer";
 import { isHealthFirst, healthFirstPendingPackage, HEALTH_FIRST_TITLE, HEALTH_FIRST_DURATION, HEALTH_FIRST_CARD_TERM, HEALTH_FIRST_CONTRACT_TERM } from "@/lib/health-first-offer";
 
@@ -442,6 +443,7 @@ function bloggerPaymentPlan(price) {
 
 function detectServiceType(text) {
   const t = text || "";
+  if (isZawyatiGrowth(t)) return "zawyati-growth";
   if (isHealthFirst(t)) return "health-first";
   if (isBlogReview(t)) return "blog-review";
   if (isZawyati(t)) return "zawyati";
@@ -496,6 +498,7 @@ const SERVICE_ABOUT_OVERRIDES = {
 };
 
 const SERVICE_META = {
+  "zawyati-growth": { partyRole: "صاحب مدونة زاويتي", serviceLine: "تطوير مدونة زاويتي وإدارة المحتوى وقناة يوتيوب ووسائل التواصل الاجتماعي" },
   "health-first": { partyRole: "صاحب مدونة صحتك أولًا", serviceLine: "إنشاء وتجهيز مدونة Health First – صحتك أولًا" },
   "blog-review": { partyRole: "صاحب المدونة", serviceLine: "إصلاح وتهيئة المدونة وتقديمها للمراجعة في Google AdSense" },
   zawyati: { partyRole: "صاحب مدونة زاويتي", serviceLine: "تطوير مدونة زاويتي الحالية حسب الباقة المختارة" },
@@ -588,12 +591,13 @@ export default function OnboardingFunnel({
 
   const packages = (proposal.proposal_packages || []).map(pkg => proposal.status === "pending" ? healthFirstPendingPackage(techfixerPendingPackage(pkg)) : pkg).sort((a, b) => a.sort_order - b.sort_order);
   const selectedPackage = packages.find((p) => p.id === selectedPackageId);
-  const serviceType = detectServiceType(`${proposal.project_title || ""} ${selectedPackage?.name || ""}`);
+  const serviceType = detectServiceType(`${proposal.project_title || ""} ${selectedPackage?.name || (packages.length === 1 ? packages[0]?.name || "" : "")}`);
   const isBlogger = serviceType === "blogger";
   const isZawyatiOffer = serviceType === "zawyati";
+  const isZawyatiGrowthOffer = serviceType === "zawyati-growth";
   const isBlogReviewOffer = serviceType === "blog-review";
   const isHealthFirstOffer = serviceType === "health-first";
-  const isBlogDevelopment = serviceType === "techfixer" || isZawyatiOffer || isBlogReviewOffer || isHealthFirstOffer;
+  const isBlogDevelopment = serviceType === "techfixer" || isZawyatiOffer || isZawyatiGrowthOffer || isBlogReviewOffer || isHealthFirstOffer;
   const serviceMeta = SERVICE_META[serviceType];
   const currentBloggerCount = currentBloggerArticleCount(selectedPackage) ?? currentBloggerCountFromName(selectedPackage?.name);
   const bloggerStages = isBlogger && currentBloggerCount ? buildStagesForProposal(selectedPackage) : null;
@@ -932,7 +936,7 @@ export default function OnboardingFunnel({
                 </button>
               )}
               <h2 className="title" style={{ fontSize: "1.2rem", marginBottom: "1.2rem" }}>
-                {isZawyatiOffer ? "اختر باقتك .. وأطلق العنان لحلمك." : isBlogger ? "اختر باقتك .. وابنِ دخلًا ثابتًا." : "حدد باقتك، ولنبدأ نبض مشروعك .."} {isZawyatiOffer ? <PlatformIcon name="crown" size="1.05em" color="#ff7b27" style={{ marginInlineStart: "0.35rem" }} /> : <svg className="ui-icon" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/icons/ui.svg#rocket"></use></svg>}
+                {isZawyatiOffer || isZawyatiGrowthOffer ? "اختر باقتك .. وأطلق العنان لحلمك." : isBlogger ? "اختر باقتك .. وابنِ دخلًا ثابتًا." : "حدد باقتك، ولنبدأ نبض مشروعك .."} {isZawyatiOffer || isZawyatiGrowthOffer ? <PlatformIcon name="crown" size="1.05em" color="#ff7b27" style={{ marginInlineStart: "0.35rem" }} /> : <svg className="ui-icon" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="/icons/ui.svg#rocket"></use></svg>}
               </h2>
               <div className={`package-grid${packages.length === 2 ? " package-grid-two" : ""}${packages.length === 1 ? " package-grid-one" : ""}`}>
                 {(() => {
@@ -940,11 +944,13 @@ export default function OnboardingFunnel({
                   const maxPackagePrice = Math.max(...packagePrices);
                   const minPackagePrice = Math.min(...packagePrices);
                   return packages.map((pkg) => {
-                    const deliveryText = isHealthFirstOffer
-                      ? `مدة التنفيذ: ${HEALTH_FIRST_DURATION} من استلام البيانات والصلاحيات والمقدّم.`
-                      : isBlogReviewOffer
-                        ? `مدة التنفيذ: ${blogReviewDuration(pkg.name)} من استلام البيانات والصلاحيات والمقدّم.`
-                        : (pkg.features || '').split('\n').find(line => line.startsWith('المدة التقديرية:'));
+                    const deliveryText = isZawyatiGrowthOffer
+                      ? `مدة التنفيذ: ${ZAWYATI_GROWTH_DURATION} من استلام الصلاحيات والمقدّم.`
+                      : isHealthFirstOffer
+                        ? `مدة التنفيذ: ${HEALTH_FIRST_DURATION} من استلام البيانات والصلاحيات والمقدّم.`
+                        : isBlogReviewOffer
+                          ? `مدة التنفيذ: ${blogReviewDuration(pkg.name)} من استلام البيانات والصلاحيات والمقدّم.`
+                          : (pkg.features || '').split('\n').find(line => line.startsWith('المدة التقديرية:'));
                     const deliveryNote = deliveryText && <p className="muted" style={{ fontSize: "0.8rem", lineHeight: 1.8, marginTop: "0.7rem" }}>{deliveryText}</p>;
                     const cardFeatures = isBlogReviewOffer ? blogReviewCardFeatures(pkg) : isZawyatiOffer ? zawyatiCardFeatures(pkg)
                       : isTechfixer(pkg.name) ? techfixerCardFeatures(pkg) : publicPackageCardFeatures(pkg);
@@ -952,7 +958,7 @@ export default function OnboardingFunnel({
                       .split("\n")
                       .map((l) => l.trim())
                       .filter(line => line && (!isZawyatiOffer || line !== deliveryText));
-                    const cardStages = isZawyatiOffer || isBlogReviewOffer || isHealthFirstOffer ? buildStagesForProposal(pkg) : null;
+                    const cardStages = isZawyatiOffer || isZawyatiGrowthOffer || isBlogReviewOffer || isHealthFirstOffer ? buildStagesForProposal(pkg) : null;
                     const [pkgName, pkgTagline] = (pkg.name || "").split("|").map((s) => s.trim());
                     // Value-based tier color, not name-based — a price ladder can be
                     // renamed or reordered (like pharmacy's was), and a hardcoded name
@@ -989,7 +995,7 @@ export default function OnboardingFunnel({
                         </div>
                         {!isBlogger && deliveryNote}
                         <div className="package-launch-note">
-                          {isBlogger || isZawyatiOffer || isBlogReviewOffer || isHealthFirstOffer ? "سعر خاص جدًا لأول تعاون ❤️" : techfixerHasContent(pkg.name) ? "خصم خاص جدًا لأول تعاون فقط ❤️" : serviceType === "link" ? "عرض خاص لعملائنا المميزين ❤️" : "أسعار خاصة لأول تعاون ❤️"}
+                          {isZawyatiGrowthOffer ? "باقة تطوير شهرية شاملة ❤️" : isBlogger || isZawyatiOffer || isBlogReviewOffer || isHealthFirstOffer ? "سعر خاص جدًا لأول تعاون ❤️" : techfixerHasContent(pkg.name) ? "خصم خاص جدًا لأول تعاون فقط ❤️" : serviceType === "link" ? "عرض خاص لعملائنا المميزين ❤️" : "أسعار خاصة لأول تعاون ❤️"}
                         </div>
                         {isBlogger && deliveryNote}
                       </div>
@@ -1025,7 +1031,7 @@ export default function OnboardingFunnel({
                           {cardStages.map(stage => (
                             <div key={stage.title} style={{ fontWeight: 700 }}><RiyalText tone={pkg.is_featured ? "light" : "dark"}>{`${stage.amount} ريال ${stage.description}`}</RiyalText></div>
                           ))}
-                          <p style={{ margin: "0.6rem 0 0", color: pkg.is_featured ? "#dcd7f8" : "#33405e" }}>{isHealthFirstOffer ? HEALTH_FIRST_CARD_TERM : isBlogReviewOffer ? BLOG_REVIEW_CARD_TERM : ZAWYATI_CARD_REVIEW_TERM}</p>
+                          <p style={{ margin: "0.6rem 0 0", color: pkg.is_featured ? "#dcd7f8" : "#33405e" }}>{isZawyatiGrowthOffer ? ZAWYATI_GROWTH_CARD_TERM : isHealthFirstOffer ? HEALTH_FIRST_CARD_TERM : isBlogReviewOffer ? BLOG_REVIEW_CARD_TERM : ZAWYATI_CARD_REVIEW_TERM}</p>
                         </div>
                       )}
                       <button
@@ -1033,7 +1039,7 @@ export default function OnboardingFunnel({
                         className="btn btn-primary btn-sm package-cta"
                         onClick={() => setSelectedPackageId(pkg.id)}
                       >
-                        {isHealthFirstOffer ? "اضغط لقراءة بنود العقد" : "اختيار هذه الباقة"}
+                        {isHealthFirstOffer || isZawyatiGrowthOffer ? "اضغط لقراءة بنود العقد" : "اختيار هذه الباقة"}
                       </button>
                     </div>
                     );
@@ -1284,22 +1290,26 @@ export default function OnboardingFunnel({
                 <ol className="contract-points">
                   {isBlogDevelopment ? (
                     <>
-                      {!isHealthFirstOffer && <li>يشمل التنفيذ البنود المذكورة في الباقة المختارة أعلاه فقط، مع الحفاظ على محتوى المدونة وروابطها أثناء المعالجة.</li>}
+                      {!isHealthFirstOffer && !isZawyatiGrowthOffer && <li>يشمل التنفيذ البنود المذكورة في الباقة المختارة أعلاه فقط، مع الحفاظ على محتوى المدونة وروابطها أثناء المعالجة.</li>}
                       {selectedPackage.features.split("\n").map((line, i) => <li key={i}>{line.replace(/\*\*/g, "")}</li>)}
-                      <li>{isHealthFirstOffer ? `مدة تنفيذ الباقة ${HEALTH_FIRST_DURATION} من استلام البيانات والصلاحيات اللازمة وسداد الدفعة الأولى.` : isBlogReviewOffer ? `مدة تنفيذ الباقة ${blogReviewDuration(selectedPackage.name)} من استلام البيانات والصلاحيات اللازمة وسداد الدفعة الأولى.` : "تبدأ المدة بعد استلام البيانات والصلاحيات اللازمة وسداد الدفعة الأولى."}</li>
-                      {isHealthFirstOffer
-                        ? <li>لا يشمل السعر شراء أو تجديد الدومين؛ يُسجّل الدومين باسم صاحب المدونة ويتحمل تكلفة شرائه وتجديده، ويتولى مقدم الخدمة ربطه بالمدونة.</li>
-                        : isZawyatiOffer || isBlogReviewOffer
-                          ? <li>يُنفّذ التطوير على النطاق الحالي للمدونة، وتبقى رسوم تجديده على صاحبه.</li>
-                          : <li>الدومين اختياري ويُسجّل باسم صاحب المدونة، ويتحمل صاحبه رسوم الحجز والتجديد حسب مزوّد النطاق. الربط يتم بعد موافقته وتوفير الصلاحيات اللازمة.</li>}
+                      <li>{isZawyatiGrowthOffer ? `مدة تنفيذ الباقة ${ZAWYATI_GROWTH_DURATION} من تاريخ استلام الصلاحيات اللازمة (المدونة، قناة يوتيوب، وحسابات التواصل الاجتماعي) وسداد الدفعة الأولى (300 ريال).` : isHealthFirstOffer ? `مدة تنفيذ الباقة ${HEALTH_FIRST_DURATION} من استلام البيانات والصلاحيات اللازمة وسداد الدفعة الأولى.` : isBlogReviewOffer ? `مدة تنفيذ الباقة ${blogReviewDuration(selectedPackage.name)} من استلام البيانات والصلاحيات اللازمة وسداد الدفعة الأولى.` : "تبدأ المدة بعد استلام البيانات والصلاحيات اللازمة وسداد الدفعة الأولى."}</li>
+                      {isZawyatiGrowthOffer
+                        ? <li>تبقى ملكية المدونة وقناة يوتيوب وحسابات التواصل الاجتماعي والدومين بالكامل لصاحب المشروع، ولا يشمل السعر رسوم تجديد الدومين أو أي حملات إعلانية مدفوعة.</li>
+                        : isHealthFirstOffer
+                          ? <li>لا يشمل السعر شراء أو تجديد الدومين؛ يُسجّل الدومين باسم صاحب المدونة ويتحمل تكلفة شرائه وتجديده، ويتولى مقدم الخدمة ربطه بالمدونة.</li>
+                          : isZawyatiOffer || isBlogReviewOffer
+                            ? <li>يُنفّذ التطوير على النطاق الحالي للمدونة، وتبقى رسوم تجديده على صاحبه.</li>
+                            : <li>الدومين اختياري ويُسجّل باسم صاحب المدونة، ويتحمل صاحبه رسوم الحجز والتجديد حسب مزوّد النطاق. الربط يتم بعد موافقته وتوفير الصلاحيات اللازمة.</li>}
                       <li>يلتزم مقدم الخدمة بتنفيذ الأعمال المذكورة في الباقة المختارة والمتفق عليها فقط.</li>
-                      {isHealthFirstOffer
-                        ? <li><strong>نطاق الباقة ومراجعة Google AdSense.</strong> {HEALTH_FIRST_CONTRACT_TERM}</li>
-                        : isZawyatiOffer || isBlogReviewOffer
-                          ? <li><strong>مراجعة Google AdSense.</strong> {isBlogReviewOffer ? BLOG_REVIEW_CONTRACT_TERM : ZAWYATI_REVIEW_TERM}</li>
-                          : <li><strong>قبول المدونة في أدسنس:</strong> قرار قبول المدونة في برنامج Google AdSense يرجع إلى Google وحدها وفق سياساتها وتقييمها، ولا يُعد القبول التزامًا على مقدم الخدمة أو شرطًا لإتمام العمل أو تسليمه أو استحقاق قيمة الباقة المتفق عليها. كما لا يضمن مقدم الخدمة الفهرسة أو ترتيب البحث أو عدد الزيارات أو الأرباح أو مدة مراجعة Google. وأي إعادة تقديم تتم بعد موافقة صاحب المدونة.</li>}
-                      <li>يوفر صاحب المدونة البيانات والصلاحيات الصحيحة، وتبقى ملكية المدونة وحساباته ودومينه له.</li>
-                      <li>عند تأخر البيانات أو الدفعات أكثر من يومين، يحق إيقاف العمل حتى استكمالها.</li>
+                      {isZawyatiGrowthOffer
+                        ? <li><strong>نطاق الباقة والنتائج:</strong> {ZAWYATI_GROWTH_CONTRACT_TERM}</li>
+                        : isHealthFirstOffer
+                          ? <li><strong>نطاق الباقة ومراجعة Google AdSense.</strong> {HEALTH_FIRST_CONTRACT_TERM}</li>
+                          : isZawyatiOffer || isBlogReviewOffer
+                            ? <li><strong>مراجعة Google AdSense.</strong> {isBlogReviewOffer ? BLOG_REVIEW_CONTRACT_TERM : ZAWYATI_REVIEW_TERM}</li>
+                            : <li><strong>قبول المدونة في أدسنس:</strong> قرار قبول المدونة في برنامج Google AdSense يرجع إلى Google وحدها وفق سياساتها وتقييمها، ولا يُعد القبول التزامًا على مقدم الخدمة أو شرطًا لإتمام العمل أو تسليمه أو استحقاق قيمة الباقة المتفق عليها. كما لا يضمن مقدم الخدمة الفهرسة أو ترتيب البحث أو عدد الزيارات أو الأرباح أو مدة مراجعة Google. وأي إعادة تقديم تتم بعد موافقة صاحب المدونة.</li>}
+                      <li>{isZawyatiGrowthOffer ? "يوفر صاحب المدونة الصلاحيات الصحيحة (المدونة، قناة يوتيوب، وحسابات التواصل الاجتماعي) اللازمة للنشر في الوقت المحدد." : "يوفر صاحب المدونة البيانات والصلاحيات الصحيحة، وتبقى ملكية المدونة وحساباته ودومينه له."}</li>
+                      <li>{isZawyatiGrowthOffer ? "عند تأخر توفير الصلاحيات أو سداد الدفعات أكثر من يومين، يحق إيقاف النشر والعمل مؤقتًا حتى الاستكمال، وتمتد المدة بما يعادل فترة التوقف." : "عند تأخر البيانات أو الدفعات أكثر من يومين، يحق إيقاف العمل حتى استكمالها."}</li>
                       <li>توقيع صاحب المدونة يعني موافقته على نطاق الباقة وقيمتها وشروط تنفيذها.</li>
                     </>
                   ) : serviceType === "course" ? (

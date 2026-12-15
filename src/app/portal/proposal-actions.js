@@ -6,6 +6,7 @@ import { sendProposalDecisionEmail } from "@/lib/email";
 import { bloggerInstallments, buildStagesForProposal, PACKAGE_SETTLEMENTS } from "@/lib/packageStages";
 import { isTechfixer } from "@/lib/techfixer-offer";
 import { isZawyati } from "@/lib/zawyati-offer";
+import { isZawyatiGrowth } from "@/lib/zawyati-growth-offer";
 import { isBlogReview } from "@/lib/blog-review-offer";
 import { isHealthFirst } from "@/lib/health-first-offer";
 
@@ -37,7 +38,7 @@ export async function acceptProposal({ proposalId, packageId, signerName, displa
   if (!chosenPackage) throw new Error("الباقة المختارة غير موجودة");
 
   const stagePlan = buildStagesForProposal(chosenPackage);
-  const isReviewOffer = isZawyati(chosenPackage.name) || isBlogReview(chosenPackage.name) || isHealthFirst(chosenPackage.name);
+  const isReviewOffer = isZawyatiGrowth(chosenPackage.name) || isZawyati(chosenPackage.name) || isBlogReview(chosenPackage.name) || isHealthFirst(chosenPackage.name);
   if (isReviewOffer && !stagePlan) throw new Error("تعذر تجهيز دفعات الباقة.");
   const installments = isReviewOffer ? stagePlan.map(stage => stage.amount) : bloggerInstallments(chosenPackage);
   if (installments && (!Array.isArray(displayedStageAmounts)
