@@ -111,13 +111,6 @@ export default async function AdminClientsPage({ searchParams }) {
                     )}
                   </div>
 
-                  <div className="client-luxe-balance">
-                    <span className="client-luxe-label">الرصيد المالي</span>
-                    <b>
-                      <Money value={finance.pending} />
-                    </b>
-                  </div>
-
                   <div className="client-luxe-split">
                     <div>
                       <span className="client-luxe-label">محصّل</span>
