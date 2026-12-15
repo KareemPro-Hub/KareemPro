@@ -981,7 +981,7 @@ export default function OnboardingFunnel({
                         <span className="package-badge premium-badge">الأرقى والأشمل</span>
                       )}
                       <div className="package-head">
-                        <div className="package-name">{pkgName}</div>
+                        <div className="package-name" style={isZawyatiGrowthOffer ? { fontWeight: 900, fontSize: "1.6rem", letterSpacing: "-0.015em" } : undefined}>{pkgName}</div>
                         {pkgTagline && <div className="package-tagline">{withInlineBold(pkgTagline)}</div>}
                         {pkg.original_price != null && Number(pkg.original_price) > Number(pkg.price) && (
                           <div className="package-price-original">
@@ -994,9 +994,11 @@ export default function OnboardingFunnel({
                           <RiyalIcon size="0.7em" tone={packages.length === 2 && pkg.is_featured ? "light" : "dark"} />
                         </div>
                         {!isBlogger && deliveryNote}
-                        <div className="package-launch-note">
-                          {isZawyatiGrowthOffer ? "الباقة الاحترافية الشاملة" : isBlogger || isZawyatiOffer || isBlogReviewOffer || isHealthFirstOffer ? "سعر خاص جدًا لأول تعاون ❤️" : techfixerHasContent(pkg.name) ? "خصم خاص جدًا لأول تعاون فقط ❤️" : serviceType === "link" ? "عرض خاص لعملائنا المميزين ❤️" : "أسعار خاصة لأول تعاون ❤️"}
-                        </div>
+                        {!isZawyatiGrowthOffer && (
+                          <div className="package-launch-note">
+                            {isBlogger || isZawyatiOffer || isBlogReviewOffer || isHealthFirstOffer ? "سعر خاص جدًا لأول تعاون ❤️" : techfixerHasContent(pkg.name) ? "خصم خاص جدًا لأول تعاون فقط ❤️" : serviceType === "link" ? "عرض خاص لعملائنا المميزين ❤️" : "أسعار خاصة لأول تعاون ❤️"}
+                          </div>
+                        )}
                         {isBlogger && deliveryNote}
                       </div>
                       {featureLines.length > 0 && (
