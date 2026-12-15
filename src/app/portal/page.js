@@ -278,9 +278,10 @@ export default async function PortalPage() {
 
       {!projects || projects.length === 0 ? (
         onboardingContent
+      ) : pendingProposalContent ? (
+        pendingProposalContent
       ) : (
         <>
-        {pendingProposalContent}
         <section id="projects">
           <ClientProjectsList projects={projectCards} />
           <ClientNotes notes={notes || []} projectOptions={noteProjectOptions} />
