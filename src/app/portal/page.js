@@ -80,6 +80,7 @@ export default async function PortalPage() {
   let activeProposalTitle = null;
 
   let onboardingContent = null;
+  let pendingProposalContent = null;
   if (!projects || projects.length === 0) {
     const [{ data: about }, { data: portfolio }, { data: testimonials }, { data: proposal }] =
       await withModarresiBranding(Promise.all([
@@ -158,6 +159,45 @@ export default async function PortalPage() {
         </div>
       );
     }
+  } else {
+    // Returning clients who already have previous/completed projects can still
+    // receive a new pending proposal (e.g. a follow-on monthly content offer).
+    // Show it right at the top of the portal so they land directly on the new
+    // package and contract instead of only seeing their older project.
+    const { data: pendingProposal } = await withModarresiBranding(
+      supabase
+        .from("proposals")
+        .select("*, proposal_packages!proposal_packages_proposal_id_fkey(*)")
+        .eq("client_id", user.id)
+        .eq("status", "pending")
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle()
+    );
+
+    if (pendingProposal) {
+      activeProposalTitle = pendingProposal.project_title || null;
+      const [{ data: about }, { data: portfolio }, { data: testimonials }] =
+        await withModarresiBranding(
+          Promise.all([
+            supabase.from("site_content").select("*").eq("key", "about_us").maybeSingle(),
+            supabase.from("portfolio_items").select("*").order("sort_order", { ascending: true }),
+            supabase.from("testimonials").select("*").order("sort_order", { ascending: true }),
+          ])
+        );
+
+      pendingProposalContent = (
+        <section id="new-proposal" style={{ marginBottom: "2.2rem" }}>
+          <OnboardingFunnel
+            clientName={clientName}
+            about={about}
+            portfolio={portfolio}
+            testimonials={testimonials}
+            proposal={pendingProposal}
+          />
+        </section>
+      );
+    }
   }
 
   // Lightweight summary used by the "My Projects" list/filter view — same
@@ -203,7 +243,7 @@ export default async function PortalPage() {
     };
   });
 
-  const rawProjectTitle = projects?.[0]?.title || activeProposalTitle || "";
+  const rawProjectTitle = activeProposalTitle || projects?.[0]?.title || "";
   const displayName = (isHealthFirst(rawProjectTitle || projects?.[0]?.package_name) ? HEALTH_FIRST_TITLE : rawProjectTitle) || clientName;
 
   return (
@@ -240,6 +280,7 @@ export default async function PortalPage() {
         onboardingContent
       ) : (
         <>
+        {pendingProposalContent}
         <section id="projects">
           <ClientProjectsList projects={projectCards} />
           <ClientNotes notes={notes || []} projectOptions={noteProjectOptions} />

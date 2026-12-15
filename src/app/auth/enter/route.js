@@ -20,6 +20,18 @@ async function previewForToken(token) {
       .maybeSingle();
     if (!row?.client_id) return DEFAULT_PREVIEW;
 
+    // If a returning client has a brand-new pending proposal, show that offer
+    // in the WhatsApp preview card instead of their older completed project.
+    const { data: pendingProposal } = await admin
+      .from("proposals")
+      .select("project_title")
+      .eq("client_id", row.client_id)
+      .eq("status", "pending")
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (pendingProposal?.project_title) return previewCopyFor(pendingProposal.project_title);
+
     const { data: project } = await admin
       .from("projects")
       .select("title, package_name")

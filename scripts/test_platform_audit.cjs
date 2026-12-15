@@ -63,29 +63,49 @@ function load(file, mocks = {}, append = '') {
   assert.deepEqual(zawyatiPackages.map(pkg => [pkg.price, pkg.original_price]), [[200, 500], [450, 900]]);
   assert.deepEqual(stage.buildStagesForProposal({ ...zawyatiPackages[0], price: 250 }).map(s => s.amount), [150, 100]);
   assert.deepEqual(stage.buildStagesForProposal({ ...zawyatiPackages[1], price: 400 }).map(s => s.amount), [200, 200]);
-  let storedProposal, storedPackages;
+  let storedProposals = [], storedPackages;
   const inviteDb = {
     from(table) {
       if (table === 'proposal_packages') return { insert: async rows => { storedPackages = rows; return {}; } };
       assert.equal(table, 'proposals');
       return {
-        select: () => ({ eq: () => ({ limit: () => ({ maybeSingle: async () => ({ data: storedProposal }) }) }) }),
+        select: () => {
+          const filters = {};
+          const chain = {
+            eq(col, val) { filters[col] = val; return chain; },
+            limit: () => ({
+              maybeSingle: async () => ({
+                data: storedProposals.find(p => Object.entries(filters).every(([k, v]) => p[k] === v)),
+              }),
+            }),
+          };
+          return chain;
+        },
         insert: row => {
-          assert.equal(storedProposal, undefined);
-          storedProposal = { ...row, id: 'new-proposal' };
-          return { select: () => ({ single: async () => ({ data: storedProposal }) }) };
+          const created = { ...row, id: `new-proposal-${storedProposals.length + 1}` };
+          storedProposals.push(created);
+          return { select: () => ({ single: async () => ({ data: created }) }) };
         },
       };
     },
   };
   await actions.auditOffer.ensureDefaultProposal(inviteDb, 'local-client', 'zawyati');
   await actions.auditOffer.ensureDefaultProposal(inviteDb, 'local-client', 'zawyati');
-  assert.equal(storedProposal.project_title, 'تطوير مدونة زاويتي');
+  assert.equal(storedProposals.length, 1);
+  assert.equal(storedProposals[0].project_title, 'تطوير مدونة زاويتي');
   assert.deepEqual(storedPackages.map(pkg => [pkg.name, pkg.price, pkg.original_price]), zawyatiPackages.map(pkg => [pkg.name, pkg.price, pkg.original_price]));
-  storedProposal = undefined;
+  // Returning client whose previous proposal is already accepted can receive a new service offer
+  storedProposals[0].status = 'accepted';
+  await actions.auditOffer.ensureDefaultProposal(inviteDb, 'local-client', 'zawyati-growth');
+  await actions.auditOffer.ensureDefaultProposal(inviteDb, 'local-client', 'zawyati-growth');
+  assert.equal(storedProposals.length, 2);
+  assert.equal(storedProposals[1].project_title, 'إدارة محتوى زاويتي');
+  assert.equal(storedProposals[1].status, 'pending');
+  storedProposals = [];
   await actions.auditOffer.ensureDefaultProposal(inviteDb, 'local-client', 'blog-review');
   await actions.auditOffer.ensureDefaultProposal(inviteDb, 'local-client', 'blog-review');
-  assert.equal(storedProposal.project_title, 'تقديم مدونة للمراجعة');
+  assert.equal(storedProposals.length, 1);
+  assert.equal(storedProposals[0].project_title, 'تقديم مدونة للمراجعة');
   assert.deepEqual(storedPackages.map(pkg => [pkg.name, pkg.price, pkg.original_price]), reviewPackages.map(pkg => [pkg.name, pkg.price, pkg.original_price]));
   const { zawyatiCardFeatures, ZAWYATI_CARD_REVIEW_TERM, ZAWYATI_REVIEW_TERM } = load('src/lib/zawyati-offer.js');
   const zawyatiCardCounts = zawyatiPackages.map(pkg => zawyatiCardFeatures(pkg).split('\n').filter(Boolean).length);

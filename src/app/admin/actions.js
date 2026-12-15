@@ -81,6 +81,8 @@ export async function markAdminNotificationRead(notificationId) {
     .eq("for_admin", true);
   if (error) throw new Error(error.message);
   revalidatePath("/admin");
+  revalidatePath("/admin/clients");
+  revalidatePath(`/admin/proposal/${userId}`);
 }
 
 // ── Admin marks all of their notifications as read at once. ──
@@ -94,6 +96,8 @@ export async function markAllAdminNotificationsRead() {
     .is("read_at", null);
   if (error) throw new Error(error.message);
   revalidatePath("/admin");
+  revalidatePath("/admin/clients");
+  revalidatePath(`/admin/proposal/${userId}`);
 }
 
 // ── Admin permanently clears (deletes) all of their notifications, read or
@@ -104,6 +108,8 @@ export async function clearAllAdminNotifications() {
   const { error } = await admin.from("notifications").delete().eq("for_admin", true);
   if (error) throw new Error(error.message);
   revalidatePath("/admin");
+  revalidatePath("/admin/clients");
+  revalidatePath(`/admin/proposal/${userId}`);
 }
 
 // ══════════════════ Default proposal & service templates ══════════════════
@@ -116,18 +122,26 @@ export async function clearAllAdminNotifications() {
 // exists for the chosen service type, otherwise falls back to the standard
 // multi-package proposal every client used to get. ──
 async function ensureDefaultProposal(admin, clientId, serviceType = null) {
-  const { data: existing } = await admin
-    .from("proposals")
-    .select("id")
-    .eq("client_id", clientId)
-    .limit(1)
-    .maybeSingle();
-
-  if (existing) return;
-
   const template = serviceType ? SERVICE_TEMPLATES[serviceType] : null;
   const projectTitle = template?.projectTitle || DEFAULT_PROPOSAL_TITLE;
   const packages = template?.packages || DEFAULT_PACKAGES;
+
+  // When a specific service is chosen (e.g. a returning client ordering a new
+  // package after completing an earlier project), only skip if they already
+  // have a pending proposal for that exact service — never block a new offer
+  // just because an older proposal was accepted or rejected.
+  let query = admin
+    .from("proposals")
+    .select("id")
+    .eq("client_id", clientId);
+
+  if (serviceType) {
+    query = query.eq("status", "pending").eq("project_title", projectTitle);
+  }
+
+  const { data: existing } = await query.limit(1).maybeSingle();
+
+  if (existing) return;
 
   const { data: proposal, error: proposalError } = await admin
     .from("proposals")
@@ -246,6 +260,8 @@ export async function inviteClient(formData) {
   await ensureDefaultProposal(admin, userId, service_type);
 
   revalidatePath("/admin");
+  revalidatePath("/admin/clients");
+  revalidatePath(`/admin/proposal/${userId}`);
 
   // Same single link as the email (see the invalidation note above).
   return { ok: true, clientId: userId, loginUrl: actionUrl, full_name, phone };
@@ -293,6 +309,8 @@ export async function createProject(formData) {
   if (stagesError) throw new Error(stagesError.message);
 
   revalidatePath("/admin");
+  revalidatePath("/admin/clients");
+  revalidatePath(`/admin/proposal/${userId}`);
   redirect(`/admin/projects/${project.id}`);
 }
 
@@ -728,6 +746,8 @@ export async function applyProjectDiscount(formData) {
   revalidatePath("/admin/clients");
   revalidatePath("/admin/wallet");
   revalidatePath("/admin");
+  revalidatePath("/admin/clients");
+  revalidatePath(`/admin/proposal/${userId}`);
   revalidatePath("/portal");
 
   // Handed back so the admin UI can open WhatsApp with the discount message
@@ -794,6 +814,8 @@ export async function cancelProjectDiscount(projectId) {
   revalidatePath("/admin/clients");
   revalidatePath("/admin/wallet");
   revalidatePath("/admin");
+  revalidatePath("/admin/clients");
+  revalidatePath(`/admin/proposal/${userId}`);
   revalidatePath("/portal");
 }
 
@@ -921,6 +943,8 @@ export async function updateProjectStatus(projectId, status) {
   if (error) throw new Error(error.message);
 
   revalidatePath("/admin");
+  revalidatePath("/admin/clients");
+  revalidatePath(`/admin/proposal/${userId}`);
   revalidatePath("/admin/projects");
   revalidatePath("/admin/delivery");
   revalidatePath(`/admin/projects/${projectId}`);
@@ -940,6 +964,8 @@ export async function deleteProject(projectId) {
   if (error) throw new Error(error.message);
 
   revalidatePath("/admin");
+  revalidatePath("/admin/clients");
+  revalidatePath(`/admin/proposal/${userId}`);
   revalidatePath("/admin/projects");
   revalidatePath("/admin/delivery");
   revalidatePath("/portal");
@@ -1015,6 +1041,8 @@ export async function updateClient(formData) {
   if (error) throw new Error(error.message);
 
   revalidatePath("/admin");
+  revalidatePath("/admin/clients");
+  revalidatePath(`/admin/proposal/${userId}`);
   revalidatePath("/admin/clients");
 }
 
@@ -1184,6 +1212,8 @@ export async function createProposal(formData) {
   if (packagesError) throw new Error(packagesError.message);
 
   revalidatePath("/admin");
+  revalidatePath("/admin/clients");
+  revalidatePath(`/admin/proposal/${userId}`);
   redirect("/admin");
 }
 
@@ -1196,6 +1226,8 @@ export async function deleteProposal(proposalId) {
   const { error } = await admin.from("proposals").delete().eq("id", proposalId);
   if (error) throw new Error(error.message);
   revalidatePath("/admin");
+  revalidatePath("/admin/clients");
+  revalidatePath(`/admin/proposal/${userId}`);
 }
 
 // ══════════════════ Project files (real uploads/deliverables) ══════════════════
