@@ -5,7 +5,14 @@ import {
   isValidServiceOption,
   serviceOptionLabel,
 } from "@/lib/service-templates";
-import OnboardingFunnel from "@/app/portal/OnboardingFunnel";
+import { getClientTimeline, getEstimatedDuration } from "@/lib/timeline";
+import { bloggerInstallments, buildStagesForProposal } from "@/lib/packageStages";
+import { isTechfixer, techfixerPendingPackage } from "@/lib/techfixer-offer";
+import { isZawyati } from "@/lib/zawyati-offer";
+import { isZawyatiGrowth } from "@/lib/zawyati-growth-offer";
+import { isBlogReview } from "@/lib/blog-review-offer";
+import { isHealthFirst, healthFirstPendingPackage } from "@/lib/health-first-offer";
+import PreviewTabs from "./PreviewTabs";
 import ServiceSwitcher from "./ServiceSwitcher";
 import "@/app/portal/portal-dashboard.css";
 
@@ -90,6 +97,39 @@ export default async function AdminProposalPreviewPage({ searchParams }) {
       contextLabel = `خدمة: ${serviceOptionLabel(rawService)}`;
     }
   }
+
+  const executionPreviews = proposal
+    ? (proposal.proposal_packages || [])
+        .map((pkg) =>
+          proposal.status === "pending"
+            ? healthFirstPendingPackage(techfixerPendingPackage(pkg))
+            : pkg
+        )
+        .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+        .map((pkg) => {
+          const stagePlan = buildStagesForProposal(pkg) || [];
+          const isSpecialOffer =
+            isZawyatiGrowth(pkg.name) ||
+            isZawyati(pkg.name) ||
+            isBlogReview(pkg.name) ||
+            isHealthFirst(pkg.name) ||
+            isTechfixer(pkg.name);
+          const opensFirstAtSigning = Boolean(
+            isSpecialOffer || bloggerInstallments(pkg)
+          );
+          return {
+            id: pkg.id,
+            shortName: (pkg.name || "").split("|")[0].trim() || pkg.name,
+            price: pkg.price,
+            duration: getEstimatedDuration(pkg.name),
+            timeline: getClientTimeline(pkg.name, pkg.price),
+            stages: stagePlan.map((stage, idx) => ({
+              ...stage,
+              opensAtSigning: opensFirstAtSigning && idx === 0,
+            })),
+          };
+        })
+    : [];
 
   return (
     <div
@@ -224,8 +264,8 @@ export default async function AdminProposalPreviewPage({ searchParams }) {
             lineHeight: 1.7,
           }}
         >
-          هذه المعاينة تعرض الباقات والعقد بنفس الشكل الذي يظهر للعميل بالظبط — اضغط على أي باقة
-          لمراجعة بنود العقد والدفعات. لن يتم إنشاء حساب أو حفظ توقيع من هذه الشاشة.
+          هذه المعاينة تعرض الباقات والعقد ومراحل تنفيذ المشروع بنفس الشكل الذي يظهر للعميل
+          بالظبط — لن يتم إنشاء حساب أو حفظ توقيع أو دفع من هذه الشاشة.
         </div>
 
         {errorMessage ? (
@@ -255,14 +295,15 @@ export default async function AdminProposalPreviewPage({ searchParams }) {
             </p>
           </div>
         ) : (
-          <OnboardingFunnel
+          <PreviewTabs
             key={proposal.id}
             clientName={clientName}
             about={about}
             portfolio={portfolio}
             testimonials={testimonials}
             proposal={proposal}
-            previewOnly
+            executionPreviews={executionPreviews}
+            initialPackageId={proposal.selected_package_id}
           />
         )}
       </main>

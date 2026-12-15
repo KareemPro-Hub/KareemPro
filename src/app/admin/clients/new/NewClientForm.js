@@ -84,7 +84,7 @@ export default function NewClientForm() {
                   <svg className="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <use href="/icons/ui.svg#eye"></use>
                   </svg>
-                  معاينة الباقة والعقد قبل الإرسال
+                  معاينة الباقة والعقد ومراحل التنفيذ قبل الإرسال
                 </a>
               )}
               <a
@@ -229,7 +229,7 @@ export default function NewClientForm() {
             <svg className="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <use href="/icons/ui.svg#eye"></use>
             </svg>
-            معاينة الباقة والعقد قبل الإنشاء
+            معاينة الباقة والعقد ومراحل التنفيذ قبل الإنشاء
           </a>
         )}
       </div>
