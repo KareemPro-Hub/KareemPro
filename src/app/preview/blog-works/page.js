@@ -9,7 +9,7 @@ export default async function BlogWorksPreviewPage({ searchParams }) {
   const params = await searchParams;
   const parsed = Number(params?.v);
   const initialVariant =
-    Number.isInteger(parsed) && parsed >= 1 && parsed <= 5 ? parsed : 1;
+    Number.isInteger(parsed) && parsed >= 1 && parsed <= 6 ? parsed : 6;
 
   return <WorksShowcaseGallery initialVariant={initialVariant} />;
 }
