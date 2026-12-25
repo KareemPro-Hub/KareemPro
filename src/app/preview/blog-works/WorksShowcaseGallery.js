@@ -23,7 +23,7 @@ const WORKS = [
     badge: "مقبولة وتعمل بأدسنس",
     liveGreen: true,
     desc: "دليل مالي وبنكي متكامل بقالب احترافي ومحتوى متصدر في نتائج البحث ومربوط بأدسنس فعليًا.",
-    img: "/kareemwallet-preview.webp",
+    img: "/kareemwallet-full-row.jpg",
   },
   {
     id: "zawity",
@@ -36,8 +36,7 @@ const WORKS = [
     badge: "تطوير شامل وهوية احترافية",
     liveGreen: false,
     desc: "مدونة عربية متعددة الأقسام بتصميم مريح وسريع على الجوال وهيكلة محتوى مهيّأة للظهور في جوجل.",
-    img: "/zawity-blog-shot.webp",
-    fullRow: "/zawity-full-row.jpg",
+    img: "/zawity-full-row.jpg",
   },
   {
     id: "techfixer",
@@ -50,7 +49,7 @@ const WORKS = [
     badge: "حلول تقنية وتهيئة سيو",
     liveGreen: false,
     desc: "مدونة حلول تقنية منظّمة بقالب عصري وتهيئة سيو دقيقة وصفحات سياسات جاهزة لأدسنس.",
-    img: "/techfixer-blog-shot.webp",
+    img: "/techfixer-full-row.jpg",
   },
   {
     id: "aibander",
@@ -63,7 +62,7 @@ const WORKS = [
     badge: "قالب احترافي + وضع ليلي",
     liveGreen: false,
     desc: "مدونة متخصصة في أدوات وأخبار الذكاء الاصطناعي بسرعة فائقة على الجوال وتنظيم احترافي.",
-    img: "/bandar-blog-shot.webp",
+    img: "/bandar-full-row.jpg",
   },
   {
     id: "ikareem",
@@ -76,7 +75,7 @@ const WORKS = [
     badge: "سيو + تصفح سريع",
     liveGreen: false,
     desc: "شروحات الذكاء الاصطناعي والماك والآيفون بهوية نظيفة وهيكلة مقالات جاهزة للأرشفة.",
-    img: "/ikareem-blog-shot.webp",
+    img: "/ikareem-full-row.jpg",
   },
 ];
 
@@ -118,8 +117,8 @@ function Style1() {
                 <span className="wp-dots"><i /><i /><i /></span>
                 <span className="wp-host">{w.host}</span>
               </div>
-              <div className={w.fullRow ? "wp-s1-imgbox full-row" : "wp-s1-imgbox"}>
-                <img src={w.fullRow || w.img} alt={w.title} />
+              <div className="wp-s1-imgbox">
+                <img src={w.img} alt={w.title} />
               </div>
             </div>
             <div className="wp-s1-info">
