@@ -1,0 +1,323 @@
+@font-face{font-family:'FrutigerWP';src:url('/FrutigerLTArabic45Light.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'FrutigerWP';src:url('/FrutigerLTArabic55Roman.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'FrutigerWP';src:url('/FrutigerLTArabic65Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'FrutigerWP';src:url('/frutigerltarabic75black.woff2') format('woff2');font-weight:900;font-display:swap}
+
+.wp-root{
+  --g1:#FFA826;
+  --g2:#FF5535;
+  --g3:#D9187A;
+  --grad:linear-gradient(125deg,#FFA826,#FF5535 55%,#D9187A);
+  --dark:#0a0e26;
+  --surface:#12183a;
+  --text:#f3ebf5;
+  --muted:#c4b2cc;
+  --line:rgba(255,255,255,.11);
+  --wa:#25D366;
+  font-family:'FrutigerWP',system-ui,-apple-system,sans-serif;
+  direction:rtl;
+  min-height:100vh;
+  background:
+    radial-gradient(760px 440px at 88% -4%, rgba(217,24,122,.22), transparent 62%),
+    radial-gradient(620px 380px at 6% 16%, rgba(255,168,38,.14), transparent 60%),
+    var(--dark);
+  color:var(--text);
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+.wp-root *, .wp-root *::before, .wp-root *::after{box-sizing:border-box}
+.wp-root a{color:inherit;text-decoration:none}
+.wp-root button{font-family:inherit;cursor:pointer}
+.wp-root img{display:block;max-width:100%;height:auto}
+.wp-root h1,.wp-root h2,.wp-root h3,.wp-root p{margin:0}
+
+.wp-gtext{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.wp-ico{display:inline-block;flex-shrink:0;vertical-align:-.14em;fill:currentColor}
+.wp-wrap{width:min(1120px,calc(100% - 28px));margin-inline:auto}
+
+/* Sticky Top Switcher */
+.wp-switcher{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(10,14,38,.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,168,38,.28);
+  padding:10px 12px;
+}
+.wp-switcher-in{
+  max-width:1120px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.wp-meta{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#ffca7a}
+.wp-meta-pill{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+  background:rgba(255,168,38,.14);border:1px solid rgba(255,168,38,.32);
+}
+.wp-tabs{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%;padding-bottom:2px}
+.wp-tabs::-webkit-scrollbar{display:none}
+.wp-tab{
+  flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 12px;
+  border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);
+  color:#e4d6e8;font-size:12.5px;font-weight:700;white-space:nowrap;transition:all .18s;
+}
+.wp-tab b{
+  display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;
+  background:rgba(255,255,255,.12);font-size:11px;font-weight:900;
+}
+.wp-tab.active{background:var(--grad);border-color:transparent;color:#0a0e26;box-shadow:0 6px 18px rgba(255,85,53,.35)}
+.wp-tab.active b{background:rgba(10,14,38,.2);color:#0a0e26}
+
+/* Shared Section Header */
+.wp-sec{padding:34px 0 56px}
+.wp-head{margin-bottom:22px}
+.wp-head.center{text-align:center}
+.wp-head.center p{margin-inline:auto}
+.wp-kicker{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;
+  background:rgba(255,168,38,.12);border:1px solid rgba(255,168,38,.34);
+  color:#ffd18a;font-size:12px;font-weight:700;margin-bottom:11px;
+}
+.wp-head h2{font-weight:900;font-size:clamp(23px,5.6vw,36px);line-height:1.35}
+.wp-head p{margin-top:8px;color:var(--muted);font-size:14.5px;line-height:1.8;max-width:580px}
+
+/* Shared Badges & Live Dot */
+.wp-live-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
+  background:rgba(10,14,38,.86);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,168,38,.38);color:#ffd18a;font-size:11px;font-weight:800;
+}
+.wp-live-pill.green{border-color:rgba(37,211,102,.48);color:#8ff5b6}
+.wp-live-pill.green::before{content:'';width:6px;height:6px;border-radius:50%;background:#25d366;box-shadow:0 0 8px #25d366}
+
+.wp-cta-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px;padding:9px 18px;border-radius:12px;
+  background:var(--grad);color:#0a0e26;font-size:13.5px;font-weight:900;
+  box-shadow:0 10px 24px -8px rgba(255,85,53,.45);white-space:nowrap;
+}
+
+/* ═══════════════════════════════════════════════════
+   STYLE 1: منصة العرض التفاعلية (Interactive Stage)
+   ═══════════════════════════════════════════════════ */
+.wp-s1-stage{
+  border-radius:26px;overflow:hidden;
+  background:linear-gradient(155deg,rgba(25,32,76,.94),rgba(13,18,46,.96));
+  border:1px solid rgba(255,168,38,.32);
+  box-shadow:0 28px 68px -24px rgba(0,0,0,.68);
+}
+.wp-s1-grid{display:grid;grid-template-columns:1.25fr .75fr;align-items:stretch}
+@media(max-width:820px){.wp-s1-grid{grid-template-columns:1fr}}
+.wp-s1-screen{
+  position:relative;background:#090d22;border-inline-end:1px solid var(--line);
+  display:flex;flex-direction:column;
+}
+@media(max-width:820px){.wp-s1-screen{border-inline-end:0;border-bottom:1px solid var(--line)}}
+.wp-chrome{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 14px;background:rgba(7,10,26,.92);border-bottom:1px solid rgba(255,255,255,.08);
+}
+.wp-dots{display:flex;gap:5px}
+.wp-dots i{width:8px;height:8px;border-radius:50%;display:block}
+.wp-dots i:nth-child(1){background:#ff5f57}
+.wp-dots i:nth-child(2){background:#febc2e}
+.wp-dots i:nth-child(3){background:#28c840}
+.wp-host{
+  direction:ltr;font-size:11.5px;font-weight:700;color:#ded0e6;
+  padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);
+}
+.wp-s1-imgbox{position:relative;aspect-ratio:16/10;overflow:hidden;flex:1}
+.wp-s1-imgbox img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.wp-s1-info{padding:22px 20px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.wp-s1-info h3{font-size:clamp(20px,4.5vw,26px);font-weight:900;color:#fff}
+.wp-s1-info p{font-size:14px;color:#cbb9d4;line-height:1.8}
+.wp-s1-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#b29ebe}
+.wp-s1-dock{
+  margin-top:14px;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+}
+@media(max-width:760px){
+  .wp-s1-dock{
+    display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;scrollbar-width:none;
+  }
+  .wp-s1-dock::-webkit-scrollbar{display:none}
+}
+.wp-s1-thumb{
+  flex:none;
+  display:flex;flex-direction:column;gap:6px;padding:7px;border-radius:16px;
+  background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.1);
+  color:#d9cae0;text-align:right;transition:all .18s;
+}
+@media(max-width:760px){.wp-s1-thumb{width:132px}}
+.wp-s1-thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px}
+.wp-s1-thumb span{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline:2px}
+.wp-s1-thumb.on{
+  background:rgba(255,168,38,.12);
+  border-color:#ffa826;
+  color:#fff;
+  box-shadow:0 10px 26px -12px rgba(255,168,38,.55);
+}
+
+/* ═══════════════════════════════════════════════════
+   STYLE 2: المعرض السينمائي بالأسهم والنقاط (Cinematic Deck)
+   ═══════════════════════════════════════════════════ */
+.wp-s2-deck{position:relative}
+.wp-s2-card{
+  position:relative;border-radius:26px;overflow:hidden;
+  border:1px solid rgba(255,168,38,.34);
+  background:#0e1330;
+  box-shadow:0 28px 68px -24px rgba(0,0,0,.7);
+}
+.wp-s2-media{position:relative;aspect-ratio:16/10;max-height:520px;width:100%;overflow:hidden}
+.wp-s2-media img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.wp-s2-scrim{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(10,14,38,.2) 0%, rgba(10,14,38,.1) 38%, rgba(10,14,38,.94) 88%, #0a0e26 100%);
+}
+.wp-s2-top{
+  position:absolute;top:14px;inset-inline:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.wp-s2-counter{
+  direction:ltr;padding:4px 11px;border-radius:999px;
+  background:rgba(10,14,38,.82);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.16);font-size:12px;font-weight:900;color:#fff;
+}
+.wp-s2-overlay{
+  position:relative;margin-top:-78px;padding:0 20px 22px;z-index:2;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+@media(max-width:600px){.wp-s2-overlay{margin-top:-36px;padding:0 16px 18px}}
+.wp-s2-overlay h3{font-size:clamp(21px,5vw,30px);font-weight:900;color:#fff}
+.wp-s2-overlay p{margin-top:6px;font-size:13.5px;color:#d2c3da;max-width:540px;line-height:1.75}
+.wp-s2-controls{
+  margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.wp-s2-arrows{display:flex;gap:8px}
+.wp-s2-arrow{
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff;
+  transition:all .18s;
+}
+.wp-s2-arrow:hover{border-color:#ffa826;color:#ffa826}
+.wp-s2-dots{display:flex;align-items:center;gap:7px}
+.wp-s2-dot{
+  width:9px;height:9px;border-radius:999px;border:0;padding:0;
+  background:rgba(255,255,255,.22);transition:all .22s;
+}
+.wp-s2-dot.on{width:28px;background:var(--grad)}
+
+/* ═══════════════════════════════════════════════════
+   STYLE 3: بطاقة البطل + شبكة 2×2 (Hero Spotlight + Grid)
+   ═══════════════════════════════════════════════════ */
+.wp-s3-hero{
+  display:grid;grid-template-columns:1.15fr .85fr;
+  border-radius:24px;overflow:hidden;
+  background:linear-gradient(155deg,rgba(28,36,84,.94),rgba(13,18,46,.96));
+  border:1.5px solid rgba(37,211,102,.42);
+  box-shadow:0 24px 60px -24px rgba(37,211,102,.24);
+  margin-bottom:14px;
+}
+@media(max-width:780px){.wp-s3-hero{grid-template-columns:1fr}}
+.wp-s3-hero-img{position:relative;aspect-ratio:16/10;overflow:hidden}
+.wp-s3-hero-img img{width:100%;height:100%;object-fit:cover;object-position:top}
+.wp-s3-hero-body{padding:20px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.wp-s3-hero-body h3{font-size:22px;font-weight:900;color:#fff}
+.wp-s3-hero-body p{font-size:13.5px;color:#d0c0d8;line-height:1.75}
+.wp-s3-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.wp-s3-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.wp-s3-mini{
+  display:flex;flex-direction:column;border-radius:18px;overflow:hidden;
+  background:linear-gradient(160deg,#161d45,#0e1330);
+  border:1px solid rgba(255,255,255,.11);transition:transform .2s,border-color .2s;
+}
+.wp-s3-mini:hover{transform:translateY(-4px);border-color:rgba(255,168,38,.45)}
+.wp-s3-mini-img{aspect-ratio:16/10;overflow:hidden;position:relative}
+.wp-s3-mini-img img{width:100%;height:100%;object-fit:cover;object-position:top}
+.wp-s3-mini-body{padding:11px 12px 13px;display:flex;flex-direction:column;gap:4px;flex:1}
+.wp-s3-mini-body h3{font-size:14.5px;font-weight:900;color:#fff;line-height:1.35}
+.wp-s3-mini-body small{direction:ltr;text-align:right;font-size:11px;color:#ffbe62;font-weight:700}
+.wp-s3-mini-body p{font-size:12px;color:#b8a7c4;line-height:1.6;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:520px){.wp-s3-mini-body p{display:none}}
+
+/* ═══════════════════════════════════════════════════
+   STYLE 4: القائمة التفاعلية (Keynote Expandable List)
+   ═══════════════════════════════════════════════════ */
+.wp-s4-list{display:grid;gap:10px;max-width:900px;margin-inline:auto}
+.wp-s4-item{
+  border-radius:20px;overflow:hidden;
+  background:rgba(18,24,58,.78);
+  border:1px solid rgba(255,255,255,.1);
+  transition:border-color .2s,background .2s;
+}
+.wp-s4-item.open{
+  background:linear-gradient(155deg,rgba(26,33,78,.95),rgba(13,18,46,.96));
+  border-color:rgba(255,168,38,.45);
+  box-shadow:0 20px 50px -24px rgba(217,24,122,.35);
+}
+.wp-s4-trigger{
+  width:100%;border:0;background:transparent;color:inherit;text-align:right;
+  padding:15px 16px;display:flex;align-items:center;gap:12px;
+}
+.wp-s4-num{
+  width:34px;height:34px;border-radius:11px;flex:none;display:grid;place-items:center;
+  font-size:13px;font-weight:900;background:rgba(255,168,38,.13);color:#ffbe60;
+}
+.wp-s4-item.open .wp-s4-num{background:var(--grad);color:#0a0e26}
+.wp-s4-titles{flex:1;min-width:0}
+.wp-s4-titles b{display:block;font-size:15.5px;font-weight:900;color:#fff}
+.wp-s4-titles span{display:block;font-size:12px;color:#b8a8c4;margin-top:2px}
+.wp-s4-chev{color:#ffbe60;transition:transform .22s}
+.wp-s4-item.open .wp-s4-chev{transform:rotate(180deg)}
+.wp-s4-panel{
+  padding:0 16px 18px;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:center;
+}
+@media(max-width:720px){.wp-s4-panel{grid-template-columns:1fr;gap:12px}}
+.wp-s4-shot{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14);aspect-ratio:16/10}
+.wp-s4-shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.wp-s4-desc{display:flex;flex-direction:column;gap:10px}
+.wp-s4-desc p{font-size:13.5px;color:#d0c0d8;line-height:1.75}
+
+/* ═══════════════════════════════════════════════════
+   STYLE 5: بطاقات App Store المدمجة + فلتر سريع
+   ═══════════════════════════════════════════════════ */
+.wp-s5-filters{
+  display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;
+  margin-bottom:16px;padding-bottom:2px;
+}
+.wp-s5-filters::-webkit-scrollbar{display:none}
+.wp-s5-fbtn{
+  flex:none;min-height:38px;padding:6px 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);
+  color:#d9cae0;font-size:12.5px;font-weight:700;
+}
+.wp-s5-fbtn.on{background:var(--grad);border-color:transparent;color:#0a0e26;font-weight:900}
+.wp-s5-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.wp-s5-grid{grid-template-columns:1fr;gap:11px}}
+.wp-s5-row{
+  display:grid;grid-template-columns:148px 1fr;gap:13px;align-items:center;
+  padding:11px;border-radius:20px;
+  background:linear-gradient(155deg,rgba(24,31,74,.9),rgba(13,18,46,.94));
+  border:1px solid rgba(255,255,255,.11);
+  transition:border-color .2s,transform .2s;
+}
+@media(max-width:420px){.wp-s5-row{grid-template-columns:120px 1fr;gap:10px;padding:10px}}
+.wp-s5-row:hover{border-color:rgba(255,168,38,.48);transform:translateY(-3px)}
+.wp-s5-thumb{
+  border-radius:13px;overflow:hidden;aspect-ratio:4/3;border:1px solid rgba(255,255,255,.12);
+}
+.wp-s5-thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+.wp-s5-body{min-width:0;display:flex;flex-direction:column;gap:5px}
+.wp-s5-body h3{font-size:15.5px;font-weight:900;color:#fff;line-height:1.35}
+.wp-s5-body p{font-size:12.5px;color:#bfb0c9;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wp-s5-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;font-size:12px;font-weight:800}
+.wp-s5-foot code{direction:ltr;font-family:inherit;color:#a996b5;font-size:11px}
+.wp-s5-foot span{display:inline-flex;align-items:center;gap:4px;color:#ffbe62}
