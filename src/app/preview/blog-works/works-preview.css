@@ -321,3 +321,6 @@
 .wp-s5-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;font-size:12px;font-weight:800}
 .wp-s5-foot code{direction:ltr;font-family:inherit;color:#a996b5;font-size:11px}
 .wp-s5-foot span{display:inline-flex;align-items:center;gap:4px;color:#ffbe62}
+
+.wp-s1-imgbox.full-row{aspect-ratio:auto;flex:0 0 auto;width:100%}
+.wp-s1-imgbox.full-row img{display:block;width:100%;height:auto;object-fit:contain}

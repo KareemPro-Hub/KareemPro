@@ -37,6 +37,7 @@ const WORKS = [
     liveGreen: false,
     desc: "مدونة عربية متعددة الأقسام بتصميم مريح وسريع على الجوال وهيكلة محتوى مهيّأة للظهور في جوجل.",
     img: "/zawity-blog-shot.webp",
+    fullRow: "/zawity-full-row.jpg",
   },
   {
     id: "techfixer",
@@ -117,8 +118,8 @@ function Style1() {
                 <span className="wp-dots"><i /><i /><i /></span>
                 <span className="wp-host">{w.host}</span>
               </div>
-              <div className="wp-s1-imgbox">
-                <img src={w.img} alt={w.title} />
+              <div className={w.fullRow ? "wp-s1-imgbox full-row" : "wp-s1-imgbox"}>
+                <img src={w.fullRow || w.img} alt={w.title} />
               </div>
             </div>
             <div className="wp-s1-info">
