@@ -33,7 +33,7 @@ export function publicProposalPackages(serviceId) {
 export function currentBloggerArticleCount(pkg) {
   const features = pkg?.features || '';
   if (!/Blogger/.test(pkg?.name || '')) return null;
-  const total = features.match(/كتابة ونشر (10|20|60) مقال(?:ات|ًا) احترافي(?:ة|ًا) إجمالًا/);
+  const total = features.match(/كتابة ونشر (10|20|60) مقال(?:ات|ًا)? احترافي(?:ة|ًا)? إجمالًا/);
   if (total) return Number(total[1]);
   return features.includes('3 مقالات هدية') ? 3 : null;
 }

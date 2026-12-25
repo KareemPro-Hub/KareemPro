@@ -12,6 +12,7 @@ function beforePrice(id, tier, price) {
   return presentation.beforePrices[id]?.[tier] ?? null;
 }
 const deliveryNote = 'المدد تقديرية، تبدأ بعد استلام البيانات والمقدّم. مراجعة متاجر التطبيقات لها مدة منفصلة.';
+const blogDeliveryNote = 'المدد تقديرية، تبدأ بعد استلام البيانات والمقدّم.';
 const visibleServices = services.filter(s => ['platforms', 'edu', 'store', 'blog'].includes(s.id));
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 function card(pkg, service, tier) {
@@ -41,7 +42,8 @@ fs.writeFileSync(new URL('../public/pricing-catalog.json', import.meta.url), JSO
 for (const service of services) {
 const pageUrl = new URL(`../public/${service.url.slice(1)}.html`, import.meta.url);
 let page = fs.readFileSync(pageUrl, 'utf8');
-const cards = `<!-- SERVICE-PRICING:START -->${finder(service.id)}<div class="pricing-grid">${service.packages.map((p, tier) => card(p, service, tier)).join('')}</div><p class="pricing-delivery-note">${deliveryNote}</p>${finderData}<!-- SERVICE-PRICING:END -->`;
+const note = service.id === 'blog' ? blogDeliveryNote : deliveryNote;
+const cards = `<!-- SERVICE-PRICING:START -->${finder(service.id)}<div class="pricing-grid">${service.packages.map((p, tier) => card(p, service, tier)).join('')}</div><p class="pricing-delivery-note">${note}</p>${finderData}<!-- SERVICE-PRICING:END -->`;
 page = page.includes('<!-- SERVICE-PRICING:START -->') ? page.replace(/<!-- SERVICE-PRICING:START -->[\s\S]*?<!-- SERVICE-PRICING:END -->/,cards) : page.replace(/(?:<p class="pricing-launch-badge">[^<]*<\/p>[\s\S]*?|)<div class="(?:pk-grid|pricing-grid)">[\s\S]*?<p class="pk-note">/, cards + '<p class="pk-note">');
 page = page.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (match, json) => {
   const data = JSON.parse(json);
