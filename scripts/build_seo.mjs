@@ -11,10 +11,12 @@ for (const [path, spec] of Object.entries(seo.pages)) {
   const file = new URL(path === '/' ? 'index.html' : path.slice(1) + '.html', root);
   const before = fs.readFileSync(file, 'utf8');
   let html = before.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(spec.title)}</title>`);
+  const ogTitle = spec.ogTitle || spec.title;
+  const ogDescription = spec.ogDescription || spec.description;
   for (const [attr, key, value] of [
-    ['name', 'description', spec.description], ['property', 'og:title', spec.title],
-    ['property', 'og:description', spec.description], ['property', 'og:image:type', 'image/jpeg'],
-    ['name', 'twitter:title', spec.title], ['name', 'twitter:description', spec.description],
+    ['name', 'description', spec.description], ['property', 'og:title', ogTitle],
+    ['property', 'og:description', ogDescription], ['property', 'og:image:type', 'image/jpeg'],
+    ['name', 'twitter:title', ogTitle], ['name', 'twitter:description', ogDescription],
   ]) html = meta(html, attr, key, value);
   const { question, answer } = seo.regionalFaq;
   if (!html.slice(html.indexOf('</head>')).includes(question)) {
