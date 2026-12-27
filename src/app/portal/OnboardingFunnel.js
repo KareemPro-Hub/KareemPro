@@ -1614,9 +1614,9 @@ export default function OnboardingFunnel({
                       {serviceType === "blogger" && (
                         <>
                           <li>
-                            {currentBloggerCount && selectedPackage.features.includes('المدة التقديرية:')
-                              ? selectedPackage.features.split('\n').find(line => line.startsWith('المدة التقديرية:'))
-                              : 'يتم تسليم المدونة كاملة (التصميم، الهيكلة، والصفحات الإلزامية) خلال 5 أيام عمل من استلام كافة البيانات المطلوبة من صاحب المشروع.'}
+                            {currentBloggerCount && selectedPackage.features.split('\n').some(line => line.startsWith('المدة التقديرية:') || line.startsWith('تسليم المدونة'))
+                              ? selectedPackage.features.split('\n').find(line => line.startsWith('المدة التقديرية:') || line.startsWith('تسليم المدونة'))
+                              : 'يتم تسليم المدونة كاملة (التصميم، الهيكلة، والصفحات الإلزامية) خلال 3 أيام من استلام كافة البيانات المطلوبة من صاحب المشروع.'}
                           </li>
                           {/* The three clauses below are the ONLY place the two Blogger
                               tiers really differ: on the 750 package we write 5 articles

@@ -17,7 +17,7 @@ export function publicProposalPackages(serviceId) {
     if (index === 2 && serviceId !== 'blog') features = features.filter(line => !line.includes('WebView'));
     const support = pkg.features.split('\n').find(line => line.startsWith('دعم فني'));
     if (support) features.push(support);
-    if (pkg.deliveryDays) features.push(`المدة التقديرية: ${pkg.deliveryLabel} بعد استلام البيانات والمقدّم.`);
+    if (pkg.deliveryDays) features.push(pkg.deliveryLabel.startsWith('تسليم') ? `${pkg.deliveryLabel} (بعد استلام البيانات والمقدّم).` : `المدة التقديرية: ${pkg.deliveryLabel} بعد استلام البيانات والمقدّم.`);
     const originalPrice = serviceId === 'blog' ? presentation.beforePrices.blog[index] : null;
     return {
       name: pkg.name,

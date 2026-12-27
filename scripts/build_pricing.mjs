@@ -12,7 +12,7 @@ function beforePrice(id, tier, price) {
   return presentation.beforePrices[id]?.[tier] ?? null;
 }
 const deliveryNote = 'المدد تقديرية، تبدأ بعد استلام البيانات والمقدّم. مراجعة متاجر التطبيقات لها مدة منفصلة.';
-const blogDeliveryNote = 'المدد تقديرية، تبدأ بعد استلام البيانات والمقدّم.';
+const blogDeliveryNote = 'في جميع الباقات: تُسلَّم المدونة جاهزة خلال 3 أيام بعد استلام البيانات والمقدّم، وتختلف مدة كتابة ونشر المقالات تدريجيًا حسب الباقة.';
 const visibleServices = services.filter(s => ['platforms', 'edu', 'store', 'blog'].includes(s.id));
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 function card(pkg, service, tier) {
@@ -22,7 +22,8 @@ function card(pkg, service, tier) {
   const before = beforePrice(service.id, tier, pkg.price);
   const isBlog = service.id === 'blog';
   const launchBadge = `<p class="pricing-launch-badge"><span aria-hidden="true">❤️</span> ${isBlog ? 'سعر خاص جدًا لأول تعاون' : 'أسعار خاصة لأول تعاون'}</p>`;
-  return `<article class="pricing-card${pkg.is_featured ? ' featured' : ''}"><h3>${esc(name)}</h3><p class="price-tagline">${esc(tagline.replaceAll('**', ''))}</p>${isBlog ? '' : launchBadge}${before ? `<div class="price-before"><span>قبل</span><del dir="ltr">${before.toLocaleString('en-US')}</del>${RIYAL}</div>` : '<div class="price-before price-before--empty" aria-hidden="true"></div>'}<div class="price-sar">${before ? '<small>بعد</small>' : ''}<span dir="ltr">${pkg.price.toLocaleString('en-US')}</span>${RIYAL}</div>${isBlog ? launchBadge : ''}<p class="price-delivery">المدة التقديرية: ${esc(pkg.deliveryLabel)}</p><ul>${features.map(f => `<li>${esc(f.replaceAll('**', ''))}</li>`).join('')}</ul><a class="price-cta" href="${esc(url)}">اطلب هذه الباقة</a></article>`;
+  const deliveryText = pkg.deliveryLabel.startsWith('تسليم') ? esc(pkg.deliveryLabel) : `المدة التقديرية: ${esc(pkg.deliveryLabel)}`;
+  return `<article class="pricing-card${pkg.is_featured ? ' featured' : ''}"><h3>${esc(name)}</h3><p class="price-tagline">${esc(tagline.replaceAll('**', ''))}</p>${isBlog ? '' : launchBadge}${before ? `<div class="price-before"><span>قبل</span><del dir="ltr">${before.toLocaleString('en-US')}</del>${RIYAL}</div>` : '<div class="price-before price-before--empty" aria-hidden="true"></div>'}<div class="price-sar">${before ? '<small>بعد</small>' : ''}<span dir="ltr">${pkg.price.toLocaleString('en-US')}</span>${RIYAL}</div>${isBlog ? launchBadge : ''}<p class="price-delivery">${deliveryText}</p><ul>${features.map(f => `<li>${esc(f.replaceAll('**', ''))}</li>`).join('')}</ul><a class="price-cta" href="${esc(url)}">اطلب هذه الباقة</a></article>`;
 }
 function finder(serviceId = '') {
   return `<div class="package-finder-intro"><div><strong>اختيار أوضح. انطلاقة أقوى.</strong><p>٣ إجابات بسيطة توصلك للباقة الأنسب لفكرتك وميزانيتك.</p></div><button type="button" class="package-finder-open" data-package-finder="${serviceId}">اكتشف الباقة الأنسب لمشروعك</button></div>`;

@@ -513,6 +513,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .blog-page .pricing-card .price-delivery{
   text-align:center;
   font-weight:700;
+  font-size:13px;
+  line-height:1.7;
+  color:#ffd899;
   padding-bottom:14px;
   border-bottom:1px solid rgba(255,255,255,.09);
 }
