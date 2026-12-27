@@ -147,9 +147,9 @@ function load(file, mocks = {}, append = '') {
     assert.deepEqual(releaseFilters, { project_id: 'local-project', stage_number: 2, status: 'upcoming' });
   }
   const bloggerPlans = [
-    [0, 'basic', 250, undefined, 3, [150, 100]],
-    [1, 'featured', 450, 900, 20, [250, 200]],
-    [2, 'professional', 750, 1300, 60, [350, 200, 200]],
+    [0, 'basic', 250, undefined, 5, [150, 100]],
+    [1, 'featured', 450, 900, 30, [250, 200]],
+    [2, 'professional', 750, 1300, 70, [350, 200, 200]],
   ];
   for (const [index, tier, price, oldPrice, count, amounts] of bloggerPlans) {
     const pkg = bloggerPackages[index];
@@ -158,7 +158,7 @@ function load(file, mocks = {}, append = '') {
     assert.equal(currentBloggerArticleCount(pkg), count);
     const stages = stage.buildStagesForProposal(pkg);
     assert.deepEqual(stages.map(s => s.amount), amounts);
-    assert.ok(stages.at(-1).description.includes(`نشر ${count} مقالًا`));
+    assert.ok(stages.at(-1).description.includes(`نشر ${count} ${count <= 10 ? 'مقالات' : 'مقال'}`));
     assert.ok(getAdminTimeline(pkg.name, price).find(s => s.key === 'blog_delivery_articles').title.includes(String(count)));
     for (const linkTier of index === 0 ? [tier] : [tier, String(index - 1)]) {
       assert.equal(checkoutPackage(catalog, { service: 'blog', tier: linkTier }).pkg.price, price);

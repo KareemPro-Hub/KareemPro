@@ -217,7 +217,7 @@ export function buildStagesForProposal(pkg) {
   const amounts = bloggerInstallments(pkg) ?? [first / 100, first / 100, (total - first * 2) / 100];
   return amounts.map((amount, i) => ({
     title: STAGE_TITLES[i],
-    description: i === amounts.length - 1 ? `عند تسليم المدونة واكتمال نشر ${count} مقالًا إجمالًا.` : BLOGGER_STAGE_DESCRIPTIONS[i],
+    description: i === amounts.length - 1 ? `عند تسليم المدونة واكتمال نشر ${count} ${count <= 10 ? "مقالات" : "مقال"}.` : BLOGGER_STAGE_DESCRIPTIONS[i],
     amount,
   }));
 }

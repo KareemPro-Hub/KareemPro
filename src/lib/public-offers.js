@@ -33,14 +33,15 @@ export function publicProposalPackages(serviceId) {
 export function currentBloggerArticleCount(pkg) {
   const features = pkg?.features || '';
   if (!/Blogger/.test(pkg?.name || '')) return null;
-  const total = features.match(/كتابة ونشر (10|20|60) مقال(?:ات|ًا)? احترافي(?:ة|ًا)? إجمالًا/);
+  const total = features.match(/كتابة ونشر (10|20|30|60|70) مقال(?:ات|ًا)? احترافي(?:ة|ًا)?(?:\s+إجمالًا)?/);
   if (total) return Number(total[1]);
-  return features.includes('3 مقالات هدية') ? 3 : null;
+  const gift = features.match(/(3|5) مقالات هدية/);
+  return gift ? Number(gift[1]) : null;
 }
 
 export function currentBloggerCountFromName(name) {
-  if (name?.includes('مدونة Blogger بهوية احترافية.')) return 3;
-  const match = name?.match(/مدونة Blogger مع (10|20|60) مقال/);
+  if (name?.includes('مدونة Blogger بهوية احترافية.')) return 5;
+  const match = name?.match(/مدونة Blogger مع (10|20|30|60|70) مقال/);
   return match ? Number(match[1]) : null;
 }
 
