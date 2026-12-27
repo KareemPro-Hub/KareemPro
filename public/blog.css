@@ -252,7 +252,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .radar-item b{display:block;font-size:14px;font-weight:800;color:#fff;line-height:1.45}
 .radar-item small{display:block;font-size:12px;color:#bdaac7;line-height:1.6;margin-top:2px}
 
-/* ═══ Section 2: 5 Live Blogs Showcase (BEFORE Pricing!) ═══ */
+/* ═══ Section 2: Interactive Stage Showcase (منصة العرض التفاعلية) ═══ */
 .work-sec{
   background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0));
   border-top:1px solid rgba(255,255,255,.06);
@@ -263,56 +263,36 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   justify-content:space-between;
   gap:16px;
   flex-wrap:wrap;
-  margin-bottom:24px;
+  margin-bottom:22px;
 }
 .work-top-row .sec-head{margin-bottom:0}
-.swipe-hint{
-  display:none;
-  align-items:center;
-  gap:6px;
-  padding:6px 12px;
-  border-radius:999px;
-  background:rgba(255,168,38,.11);
-  border:1px solid rgba(255,168,38,.28);
-  color:#ffd18a;
-  font-size:12px;
-  font-weight:700;
+.stage-card{
+  border-radius:26px;
+  overflow:hidden;
+  background:linear-gradient(155deg,rgba(25,32,76,.94),rgba(13,18,46,.96));
+  border:1px solid rgba(255,168,38,.32);
+  box-shadow:0 28px 68px -24px rgba(0,0,0,.68);
 }
-.swipe-hint svg{width:14px;height:14px}
-
-/* 2 + 3 balanced bento grid on desktop */
-.work-grid{
+.stage-panel[hidden]{display:none}
+.stage-grid{
   display:grid;
-  grid-template-columns:repeat(6,minmax(0,1fr));
-  gap:18px;
+  grid-template-columns:1.25fr .75fr;
+  align-items:stretch;
 }
-.work-card{
-  grid-column:span 2;
+.stage-screen{
+  position:relative;
+  background:#090d22;
+  border-inline-end:1px solid var(--line);
   display:flex;
   flex-direction:column;
-  border-radius:22px;
-  overflow:hidden;
-  background:linear-gradient(165deg,rgba(24,31,74,.88),rgba(13,18,46,.92));
-  border:1px solid rgba(255,255,255,.11);
-  box-shadow:0 20px 48px -24px rgba(0,0,0,.62);
-  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
 }
-.work-card:nth-child(1),
-.work-card:nth-child(2){grid-column:span 3}
-.work-card:hover{
-  transform:translateY(-6px);
-  border-color:rgba(255,168,38,.48);
-  box-shadow:0 28px 60px -22px rgba(217,24,122,.32);
-}
-
-/* Browser chrome frame inside every preview card */
-.work-bar{
+.stage-chrome{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  padding:9px 13px;
-  background:rgba(8,11,30,.85);
+  padding:10px 14px;
+  background:rgba(7,10,26,.92);
   border-bottom:1px solid rgba(255,255,255,.08);
 }
 .work-dots{display:flex;align-items:center;gap:5px}
@@ -327,12 +307,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   direction:ltr;
   font-size:11.5px;
   font-weight:700;
-  color:#d9cae0;
+  color:#ded0e6;
   background:rgba(255,255,255,.06);
-  border:1px solid rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.09);
   padding:2px 10px;
   border-radius:999px;
-  max-width:72%;
+  max-width:74%;
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
@@ -345,65 +325,130 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   background:#25d366;
   flex:none;
 }
-.work-shot{
+.stage-imgbox{
   position:relative;
-  aspect-ratio:16/10;
-  overflow:hidden;
-  background:#0f1433;
-}
-.work-shot img{
   width:100%;
-  height:100%;
-  object-fit:cover;
+  overflow:hidden;
+  flex:0 0 auto;
+}
+.stage-imgbox img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
   object-position:top center;
-  transition:transform .38s ease;
 }
-.work-card:hover .work-shot img{transform:scale(1.03)}
-.work-pill{
-  position:absolute;
-  top:10px;
-  right:10px;
-  padding:4px 11px;
-  border-radius:999px;
-  background:rgba(10,14,38,.86);
-  backdrop-filter:blur(8px);
-  border:1px solid rgba(255,168,38,.38);
-  color:#ffd18a;
-  font-size:11px;
-  font-weight:800;
-}
-.work-pill.is-live{
-  border-color:rgba(37,211,102,.45);
-  color:#8ff5b6;
-}
-.work-body{
-  padding:15px 16px 17px;
+.stage-info{
+  padding:22px 20px;
   display:flex;
   flex-direction:column;
-  gap:6px;
-  flex:1;
+  justify-content:center;
+  gap:12px;
 }
-.work-body h3{font-size:17px;font-weight:900;color:#fff;line-height:1.4}
-.work-body p{font-size:13px;color:#bfb0c9;line-height:1.7;flex:1}
-.work-foot{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-top:8px;
-  padding-top:10px;
-  border-top:1px solid rgba(255,255,255,.07);
-}
-.work-cat{font-size:12px;font-weight:700;color:#a996b5}
-.work-open{
+.stage-pill{
   display:inline-flex;
   align-items:center;
   gap:6px;
-  font-size:12.5px;
+  padding:4px 11px;
+  border-radius:999px;
+  background:rgba(10,14,38,.86);
+  border:1px solid rgba(255,168,38,.38);
+  color:#ffd18a;
+  font-size:11.5px;
   font-weight:800;
-  color:#ffbe62;
+  width:fit-content;
 }
-.work-open svg{width:14px;height:14px}
+.stage-pill.is-live{
+  border-color:rgba(37,211,102,.48);
+  color:#8ff5b6;
+}
+.stage-pill.is-live::before{
+  content:'';
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#25d366;
+  box-shadow:0 0 8px #25d366;
+}
+.stage-info h3{
+  font-size:clamp(20px,4.5vw,26px);
+  font-weight:900;
+  color:#fff;
+  line-height:1.35;
+}
+.stage-info p{
+  font-size:14px;
+  color:#cbb9d4;
+  line-height:1.8;
+}
+.stage-meta{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:12px;
+  color:#b29ebe;
+}
+.stage-cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:46px;
+  padding:10px 20px;
+  border-radius:12px;
+  background:var(--grad);
+  color:#0a0e26;
+  font-size:14px;
+  font-weight:900;
+  box-shadow:0 10px 24px -8px rgba(255,85,53,.45);
+  width:fit-content;
+  margin-top:4px;
+}
+.stage-cta svg{width:15px;height:15px}
+.stage-dock{
+  margin-top:14px;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:10px;
+}
+.stage-thumb{
+  flex:none;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:7px;
+  border-radius:16px;
+  background:rgba(255,255,255,.04);
+  border:1.5px solid rgba(255,255,255,.1);
+  color:#d9cae0;
+  text-align:right;
+  cursor:pointer;
+  transition:all .18s;
+}
+.stage-thumb:hover{border-color:rgba(255,168,38,.45)}
+.stage-thumb img{
+  width:100%;
+  aspect-ratio:16/10;
+  object-fit:contain;
+  object-position:top;
+  border-radius:10px;
+  background:#090d22;
+}
+.stage-thumb span{
+  font-size:12px;
+  font-weight:800;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  padding-inline:2px;
+}
+.stage-thumb.is-active{
+  background:rgba(255,168,38,.12);
+  border-color:#ffa826;
+  color:#fff;
+  box-shadow:0 10px 26px -12px rgba(255,168,38,.55);
+}
 
 /* ═══ Section 3: Pricing (Design 1 Obsidian Overrides for build_pricing.mjs) ═══ */
 .pricing-sec{
@@ -583,25 +628,18 @@ footer{
   .wrap{width:calc(100% - 28px)}
   .hero{padding:26px 0 22px}
   .sec{padding:36px 0}
-  .swipe-hint{display:inline-flex}
-  .work-grid{
+  .stage-grid{grid-template-columns:1fr}
+  .stage-screen{border-inline-end:0;border-bottom:1px solid var(--line)}
+  .stage-info{padding:18px 16px}
+  .stage-dock{
     display:flex;
     overflow-x:auto;
-    scroll-snap-type:x mandatory;
-    gap:14px;
-    padding:4px 14px 10px;
-    margin-inline:-14px;
+    gap:8px;
+    padding-bottom:6px;
     scrollbar-width:none;
   }
-  .work-grid::-webkit-scrollbar{display:none}
-  .work-card,
-  .work-card:nth-child(1),
-  .work-card:nth-child(2){
-    flex:0 0 85%;
-    min-width:0;
-    scroll-snap-align:center;
-  }
-  .work-card:hover{transform:none}
+  .stage-dock::-webkit-scrollbar{display:none}
+  .stage-thumb{width:132px}
   .radar-card{padding:18px 15px;border-radius:20px}
   .radar-item{padding:10px 11px}
 }
@@ -611,6 +649,7 @@ footer{
   .brand img{width:28px;height:28px}
   .hero-actions .btn{flex:1 1 100%}
   .hero-trust{gap:6px 12px;font-size:12px}
+  .stage-cta{width:100%}
   .closing-card{padding:26px 18px;border-radius:22px}
   .closing-card .btn{width:100%}
 }
