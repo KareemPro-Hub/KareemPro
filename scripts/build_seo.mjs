@@ -18,7 +18,7 @@ for (const [path, spec] of Object.entries(seo.pages)) {
     ['property', 'og:description', ogDescription], ['property', 'og:image:type', 'image/jpeg'],
     ['name', 'twitter:title', ogTitle], ['name', 'twitter:description', ogDescription],
   ]) html = meta(html, attr, key, value);
-  const { question, answer } = seo.regionalFaq;
+  const { question, answer } = spec.regionalFaq || seo.regionalFaq;
   if (!html.slice(html.indexOf('</head>')).includes(question)) {
     const row = path === '/'
       ? `<details><summary>${esc(question)}<span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary><p>${esc(answer)}</p></details>`
